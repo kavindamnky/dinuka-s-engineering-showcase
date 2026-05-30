@@ -143,5 +143,35 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Syne", "DM Sans", sans-serif;
+    letter-spacing: -0.02em;
   }
 }
+
+@theme inline {
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-glow: var(--primary-glow);
+  --font-display: "Syne", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--primary) 35%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+@utility fade-up-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
