@@ -11,7 +11,7 @@ import {
   FileText,
   X,
   Compass,
-  Clock
+  Clock,
 } from "lucide-react";
 import { PROJECTS, Project } from "@/lib/projectData";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -22,26 +22,35 @@ const getProjectBadges = (id: string) => {
       return {
         badge1: { text: "IoT", style: "bg-emerald-950/60 text-emerald-400 border-emerald-500/30" },
         badge2: { text: "Safety", style: "bg-blue-950/60 text-blue-400 border-blue-500/30" },
-        rightBadge: "Industry Collab"
+        rightBadge: "Industry Collab",
       };
     case "autonomous-micromouse":
       return {
         badge1: { text: "Robotics", style: "bg-red-950/60 text-red-400 border-red-500/30" },
         badge2: { text: "Pathfinding", style: "bg-blue-950/60 text-blue-400 border-blue-500/30" },
-        rightBadge: "Solo Project"
+        rightBadge: "Solo Project",
       };
     case "campus-navigation-robot":
       return {
         badge1: { text: "ROS2", style: "bg-blue-950/60 text-blue-400 border-blue-500/30" },
-        badge2: { text: "LiDAR", style: "bg-emerald-950/60 text-emerald-400 border-emerald-500/30" },
-        rightBadge: "Team Project"
+        badge2: {
+          text: "LiDAR",
+          style: "bg-emerald-950/60 text-emerald-400 border-emerald-500/30",
+        },
+        rightBadge: "Team Project",
       };
     case "wall-following-robot-dispenser":
     default:
       return {
-        badge1: { text: "Mechatronics", style: "bg-amber-950/60 text-amber-400 border-amber-500/30" },
-        badge2: { text: "Hardware", style: "bg-emerald-950/60 text-emerald-400 border-emerald-500/30" },
-        rightBadge: "Academic Project"
+        badge1: {
+          text: "Mechatronics",
+          style: "bg-amber-950/60 text-amber-400 border-amber-500/30",
+        },
+        badge2: {
+          text: "Hardware",
+          style: "bg-emerald-950/60 text-emerald-400 border-emerald-500/30",
+        },
+        rightBadge: "Academic Project",
       };
   }
 };
@@ -83,16 +92,20 @@ export function Projects() {
                   alt={p.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                
+
                 {/* Overlay Dark Gradient on bottom of thumbnail */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
                 {/* Left Badges */}
                 <div className="absolute top-4 left-4 flex gap-2">
-                  <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${badges.badge1.style}`}>
+                  <span
+                    className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${badges.badge1.style}`}
+                  >
                     {badges.badge1.text}
                   </span>
-                  <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${badges.badge2.style}`}>
+                  <span
+                    className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${badges.badge2.style}`}
+                  >
                     {badges.badge2.text}
                   </span>
                 </div>
@@ -145,11 +158,12 @@ export function Projects() {
                   {/* Right Action button */}
                   <button className="inline-flex items-center gap-1 border border-primary/40 text-primary text-xs font-bold px-4 py-2 rounded-lg transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
                     <span>View Details</span>
-                    <span className="group-hover:translate-x-0.5 transition-transform duration-300">→</span>
+                    <span className="group-hover:translate-x-0.5 transition-transform duration-300">
+                      →
+                    </span>
                   </button>
                 </div>
               </div>
-
             </article>
           );
         })}
@@ -175,7 +189,7 @@ export function Projects() {
 
 function ProjectDetailModalContent({
   project,
-  onClose
+  onClose,
 }: {
   project: Project;
   onClose: () => void;
@@ -185,7 +199,7 @@ function ProjectDetailModalContent({
   // Combine video and images into a single list
   const mediaItems = [
     ...(project.videoUrl ? [{ type: "video", url: project.videoUrl }] : []),
-    ...project.images.map((img) => ({ type: "image", url: img }))
+    ...project.images.map((img) => ({ type: "image", url: img })),
   ];
 
   // Reset selected media index when project changes
@@ -209,27 +223,29 @@ function ProjectDetailModalContent({
         <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-primary mb-3">
           <Compass className="size-3.5" /> {project.domain}
         </div>
-        
+
         {/* Accessible Dialog Title & Description */}
         <DialogTitle className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-white leading-tight tracking-tight mb-4 pr-10">
           {project.title}
         </DialogTitle>
-        
-        <DialogDescription className="sr-only">
-          {project.shortDesc}
-        </DialogDescription>
+
+        <DialogDescription className="sr-only">{project.shortDesc}</DialogDescription>
 
         {/* Quick Meta Info Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-border/30 mt-6 text-xs sm:text-sm">
           <div className="space-y-0.5">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-wider block font-medium">Role</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-wider block font-medium">
+              Role
+            </span>
             <div className="flex items-center gap-1.5 font-semibold text-white">
               <User className="size-3.5 text-primary shrink-0" />
               <span className="truncate">{project.role}</span>
             </div>
           </div>
           <div className="space-y-0.5">
-            <span className="text-[10px] text-muted-foreground uppercase tracking-wider block font-medium">Timeline</span>
+            <span className="text-[10px] text-muted-foreground uppercase tracking-wider block font-medium">
+              Timeline
+            </span>
             <div className="flex items-center gap-1.5 font-semibold text-white">
               <Calendar className="size-3.5 text-primary shrink-0" />
               <span>{project.timeline}</span>
@@ -237,7 +253,9 @@ function ProjectDetailModalContent({
           </div>
           {project.client && (
             <div className="space-y-0.5">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block font-medium">Client</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block font-medium">
+                Client
+              </span>
               <div className="flex items-center gap-1.5 font-semibold text-white">
                 <Cpu className="size-3.5 text-primary shrink-0" />
                 <span className="truncate">{project.client}</span>
@@ -246,7 +264,9 @@ function ProjectDetailModalContent({
           )}
           {project.liveUrl && (
             <div className="space-y-0.5">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block font-medium">Links</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block font-medium">
+                Links
+              </span>
               <div className="flex gap-3 font-semibold text-white pt-0.5">
                 <a
                   href={project.liveUrl}
@@ -266,7 +286,6 @@ function ProjectDetailModalContent({
       {/* Main Grid Content */}
       <div className="px-6 sm:px-8 py-8">
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          
           {/* Left Column: Unified Media Section & Tech Spec */}
           <div className="lg:col-span-7 space-y-8">
             {/* Unified Media Gallery */}
@@ -274,7 +293,7 @@ function ProjectDetailModalContent({
               <h4 className="text-xs font-bold font-display uppercase tracking-widest text-white flex items-center gap-2 border-b border-border/20 pb-2">
                 <ImageIcon className="size-4 text-primary" /> Media
               </h4>
-              
+
               {/* Media Viewport */}
               <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-zinc-950 shadow-lg">
                 {mediaItems[activeMediaIndex]?.type === "video" ? (
@@ -294,11 +313,13 @@ function ProjectDetailModalContent({
                 )}
                 {mediaItems[activeMediaIndex]?.type === "image" && (
                   <div className="absolute bottom-3 left-3 right-3 bg-black/70 backdrop-blur-xs px-3 py-2 rounded-md border border-white/5">
-                    <p className="text-[11px] text-zinc-300 truncate">{project.title} — Detail Snapshot</p>
+                    <p className="text-[11px] text-zinc-300 truncate">
+                      {project.title} — Detail Snapshot
+                    </p>
                   </div>
                 )}
               </div>
-              
+
               {/* Unified Media Thumbnails Drawer */}
               {mediaItems.length > 1 && (
                 <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
@@ -309,8 +330,8 @@ function ProjectDetailModalContent({
                         key={idx}
                         onClick={() => setActiveMediaIndex(idx)}
                         className={`relative size-14 rounded-md overflow-hidden border cursor-pointer transition-all duration-200 shrink-0 ${
-                          activeMediaIndex === idx 
-                            ? "border-primary scale-95 ring-2 ring-primary/20" 
+                          activeMediaIndex === idx
+                            ? "border-primary scale-95 ring-2 ring-primary/20"
                             : "border-border/60 hover:border-white/40"
                         }`}
                       >
@@ -327,10 +348,10 @@ function ProjectDetailModalContent({
                             <Video className="size-5 text-primary relative z-10 animate-pulse" />
                           </div>
                         ) : (
-                          <img 
-                            src={item.url} 
-                            alt={`screenshot thumbnail ${idx}`} 
-                            className="w-full h-full object-cover" 
+                          <img
+                            src={item.url}
+                            alt={`screenshot thumbnail ${idx}`}
+                            className="w-full h-full object-cover"
                           />
                         )}
                       </button>
@@ -373,9 +394,7 @@ function ProjectDetailModalContent({
               <h4 className="text-xs font-bold font-display uppercase tracking-widest text-white border-b border-border/20 pb-2">
                 Project Overview
               </h4>
-              <p className="text-zinc-300 leading-relaxed text-sm">
-                {project.longDesc}
-              </p>
+              <p className="text-zinc-300 leading-relaxed text-sm">{project.longDesc}</p>
             </div>
 
             {/* Key Deliverables & Highlights */}
@@ -385,7 +404,10 @@ function ProjectDetailModalContent({
               </h4>
               <ul className="space-y-2.5">
                 {project.points.map((pt, idx) => (
-                  <li key={idx} className="flex gap-2.5 items-start text-xs sm:text-sm text-zinc-400">
+                  <li
+                    key={idx}
+                    className="flex gap-2.5 items-start text-xs sm:text-sm text-zinc-400"
+                  >
                     <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
                     <span className="leading-normal">{pt}</span>
                   </li>
@@ -426,7 +448,6 @@ function ProjectDetailModalContent({
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </div>

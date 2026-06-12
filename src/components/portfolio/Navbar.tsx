@@ -66,10 +66,7 @@ export function Navbar() {
     pill.style.width = `${linkRect.width}px`;
   }, [active, mounted]);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    id: string,
-  ) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     setMenuOpen(false);
     scrollToSection(id);
@@ -107,18 +104,14 @@ export function Navbar() {
           {SECTIONS.map((s, i) => (
             <li key={s}>
               <a
-                ref={(el) => { linkRefs.current[s] = el; }}
+                ref={(el) => {
+                  linkRefs.current[s] = el;
+                }}
                 href={`#${s}`}
                 onClick={(e) => handleNavClick(e, s)}
                 className={`relative px-3 py-2 rounded-full capitalize transition-all duration-300 ${
-                  mounted
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 -translate-y-2"
-                } ${
-                  active === s
-                    ? "text-emerald-400"
-                    : "text-white/70 hover:text-white"
-                }`}
+                  mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
+                } ${active === s ? "text-emerald-400" : "text-white/70 hover:text-white"}`}
                 style={{ transitionDelay: mounted ? "0ms" : `${i * 60 + 100}ms` }}
                 aria-current={active === s ? "page" : undefined}
               >

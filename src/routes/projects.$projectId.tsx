@@ -11,7 +11,7 @@ import {
   Image as ImageIcon,
   Compass,
   CheckCircle2,
-  FileText
+  FileText,
 } from "lucide-react";
 import { PROJECTS } from "@/lib/projectData";
 
@@ -24,12 +24,12 @@ export const Route = createFileRoute("/projects/$projectId")({
         { title: project ? `${project.title} — Project Details` : "Project Not Found" },
         {
           name: "description",
-          content: project ? project.shortDesc : "Project details page"
-        }
-      ]
+          content: project ? project.shortDesc : "Project details page",
+        },
+      ],
     };
   },
-  component: ProjectDetailComponent
+  component: ProjectDetailComponent,
 });
 
 function ProjectDetailComponent() {
@@ -103,14 +103,18 @@ function ProjectDetailComponent() {
           {/* Quick Meta Info Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-border/40 mt-8">
             <div className="space-y-1">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">Role</span>
+              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">
+                Role
+              </span>
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
                 <User className="size-4 text-primary shrink-0" />
                 <span>{project.role}</span>
               </div>
             </div>
             <div className="space-y-1">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">Timeline</span>
+              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">
+                Timeline
+              </span>
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
                 <Calendar className="size-4 text-primary shrink-0" />
                 <span>{project.timeline}</span>
@@ -118,7 +122,9 @@ function ProjectDetailComponent() {
             </div>
             {project.client && (
               <div className="space-y-1">
-                <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">Client</span>
+                <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">
+                  Client
+                </span>
                 <div className="flex items-center gap-2 text-sm font-semibold text-white">
                   <Cpu className="size-4 text-primary shrink-0" />
                   <span>{project.client}</span>
@@ -126,7 +132,9 @@ function ProjectDetailComponent() {
               </div>
             )}
             <div className="space-y-1">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">Links</span>
+              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">
+                Links
+              </span>
               <div className="flex gap-3 text-sm font-semibold text-white">
                 {project.githubUrl && (
                   <a
@@ -159,7 +167,6 @@ function ProjectDetailComponent() {
       {/* Main Layout Grid */}
       <section className="max-w-6xl mx-auto px-6 py-12">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
-          
           {/* Left Column: Media & Tech Spec */}
           <div className="lg:col-span-7 space-y-10">
             {/* Visual Media Gallery */}
@@ -174,10 +181,12 @@ function ProjectDetailComponent() {
                   className="w-full h-full object-cover transition-all duration-500"
                 />
                 <div className="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-lg border border-white/5">
-                  <p className="text-xs text-zinc-300 truncate">{project.title} — Detail Snapshot</p>
+                  <p className="text-xs text-zinc-300 truncate">
+                    {project.title} — Detail Snapshot
+                  </p>
                 </div>
               </div>
-              
+
               {/* Thumbnail Selector */}
               {project.images.length > 1 && (
                 <div className="flex gap-3 overflow-x-auto pb-2">
@@ -186,7 +195,9 @@ function ProjectDetailComponent() {
                       key={idx}
                       onClick={() => setActiveImage(img)}
                       className={`relative size-18 rounded-lg overflow-hidden border-2 cursor-pointer transition shrink-0 ${
-                        activeImage === img ? "border-primary scale-95" : "border-border/60 hover:border-white/40"
+                        activeImage === img
+                          ? "border-primary scale-95"
+                          : "border-border/60 hover:border-white/40"
                       }`}
                     >
                       <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
@@ -247,9 +258,7 @@ function ProjectDetailComponent() {
               <h2 className="text-lg font-bold font-display uppercase tracking-wider border-b border-border/20 pb-3">
                 Project Overview
               </h2>
-              <p className="text-zinc-300 leading-relaxed text-base">
-                {project.longDesc}
-              </p>
+              <p className="text-zinc-300 leading-relaxed text-base">{project.longDesc}</p>
             </div>
 
             {/* Key Deliverables & Highlights */}
@@ -288,7 +297,8 @@ function ProjectDetailComponent() {
             <div className="rounded-2xl border border-primary/20 bg-linear-to-b from-primary/10 to-primary/0 p-6 space-y-4">
               <h3 className="font-semibold text-lg text-white">Interested in this project?</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                You can explore the codebase or contact Dinuka Nirman directly for custom engineering consultations or collaborative ventures.
+                You can explore the codebase or contact Dinuka Nirman directly for custom
+                engineering consultations or collaborative ventures.
               </p>
               <div className="flex flex-col gap-2 pt-2">
                 {project.githubUrl && (
@@ -310,13 +320,13 @@ function ProjectDetailComponent() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
       {/* Footer */}
       <footer className="max-w-6xl mx-auto px-6 border-t border-border/40 pt-8 mt-12 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Dinuka Nirman. All rights reserved. Specialized Mechatronic Systems Showcase.
+        © {new Date().getFullYear()} Dinuka Nirman. All rights reserved. Specialized Mechatronic
+        Systems Showcase.
       </footer>
     </main>
   );

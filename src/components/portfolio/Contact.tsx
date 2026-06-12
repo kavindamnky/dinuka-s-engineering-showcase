@@ -5,7 +5,11 @@ import { Mail, Phone, Linkedin, Send } from "lucide-react";
 const LINKS = [
   { icon: Mail, label: "Adv.dinuka@gmail.com", href: "mailto:Adv.dinuka@gmail.com" },
   { icon: Phone, label: "0721 741 038", href: "tel:0721741038" },
-  { icon: Linkedin, label: "linkedin.com/in/dinuka-nirman-32b288229", href: "https://linkedin.com/in/dinuka-nirman-32b288229" },
+  {
+    icon: Linkedin,
+    label: "linkedin.com/in/dinuka-nirman-32b288229",
+    href: "https://linkedin.com/in/dinuka-nirman-32b288229",
+  },
 ];
 
 export function Contact() {
@@ -37,13 +41,18 @@ export function Contact() {
           ))}
         </div>
 
-        <form onSubmit={onSubmit} className="lg:col-span-3 rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4">
+        <form
+          onSubmit={onSubmit}
+          className="lg:col-span-3 rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4"
+        >
           <div className="grid md:grid-cols-2 gap-4">
             <Field label="Name" name="name" placeholder="Your name" />
             <Field label="Email" name="email" type="email" placeholder="you@email.com" />
           </div>
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Message</label>
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Message
+            </label>
             <textarea
               name="message"
               rows={5}
@@ -56,7 +65,13 @@ export function Contact() {
             type="submit"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary-glow hover:-translate-y-0.5 transition"
           >
-            {sent ? "Message sent ✓" : (<>Send message <Send className="size-4" /></>)}
+            {sent ? (
+              "Message sent ✓"
+            ) : (
+              <>
+                Send message <Send className="size-4" />
+              </>
+            )}
           </button>
         </form>
       </div>
@@ -64,10 +79,22 @@ export function Contact() {
   );
 }
 
-function Field({ label, name, type = "text", placeholder }: { label: string; name: string; type?: string; placeholder: string }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  placeholder,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder: string;
+}) {
   return (
     <div>
-      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</label>
+      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        {label}
+      </label>
       <input
         type={type}
         name={name}

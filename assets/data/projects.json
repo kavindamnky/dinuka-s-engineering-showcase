@@ -4,7 +4,10 @@
     "title": "Awesome Project One",
     "shortDesc": "A brief overview of the first awesome project.",
     "longDesc": "This project demonstrates cutting‑edge technology and sleek design. It includes several key features and showcases impressive results.",
-    "images": ["assets/images/placeholders/placeholder1.jpg", "assets/images/placeholders/placeholder2.jpg"],
+    "images": [
+      "assets/images/placeholders/placeholder1.jpg",
+      "assets/images/placeholders/placeholder2.jpg"
+    ],
     "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
     "details": ["Feature A", "Feature B", "Responsive design", "Cross‑platform support"]
   },

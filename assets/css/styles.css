@@ -1,7 +1,7 @@
 /* assets/css/styles.css */
 /* Dark theme with glassmorphism and smooth micro‑animations */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
 
 :root {
   --bg-color: hsl(0, 0%, 5%);
@@ -20,7 +20,7 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   background-color: var(--bg-color);
   color: var(--text-primary);
   line-height: 1.6;
@@ -106,7 +106,7 @@ section#projects h2 {
 }
 
 section#projects h2::after {
-  content: '';
+  content: "";
   width: 80px;
   height: 4px;
   background: var(--accent);
@@ -127,7 +127,9 @@ section#projects h2::after {
   padding: 1.5rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   cursor: pointer;
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -192,7 +194,7 @@ section#projects h2::after {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.4);
+  background: rgba(0, 0, 0, 0.4);
   border: none;
   color: #fff;
   font-size: 1.5rem;
@@ -202,11 +204,15 @@ section#projects h2::after {
 }
 
 .carousel .nav-btn:hover {
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
 }
 
-.carousel .prev { left: 10px; }
-.carousel .next { right: 10px; }
+.carousel .prev {
+  left: 10px;
+}
+.carousel .next {
+  right: 10px;
+}
 
 footer {
   text-align: center;

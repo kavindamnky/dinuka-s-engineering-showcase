@@ -3,6 +3,7 @@
 This repository contains a static portfolio website with a dark (black) theme. It showcases projects in a grid; clicking a project opens a new window with full details, image carousel, and videos.
 
 ## Project Structure
+
 ```
 /assets
    /css   → styles.css
@@ -15,12 +16,15 @@ README.md       → Documentation (this file)
 ```
 
 ## How to Run
+
 Open `index.html` in any modern browser. No build steps required.
 
 ## Customisation
+
 - Add/replace images in `assets/images/`.
 - Edit `assets/data/projects.json` to modify project entries.
 - Adjust colours in `assets/css/styles.css`.
 
 ---
-*Designed with glass‑morphism, smooth micro‑animations, and responsive layout.*
+
+_Designed with glass‑morphism, smooth micro‑animations, and responsive layout._

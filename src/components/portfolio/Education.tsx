@@ -9,9 +9,9 @@ const ACTIVITIES = [
 ];
 
 const MEMBERSHIPS = [
-  { name: "IESL",   logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/IESL_1747389764.png" },
+  { name: "IESL", logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/IESL_1747389764.png" },
   { name: "IMechE", logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/images.jpg" },
-  { name: "FEMC",   logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/FEMClogo(1)copy.png" },
+  { name: "FEMC", logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/FEMClogo(1)copy.png" },
 ];
 
 export function Education() {
@@ -27,7 +27,9 @@ export function Education() {
             />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">SLIIT</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
+              SLIIT
+            </p>
             <h3 className="font-display font-bold text-xl leading-tight">
               BSc Engineering (Hons) — Mechanical Engineering
             </h3>
@@ -65,15 +67,9 @@ export function Education() {
               className="flex flex-col items-center gap-2.5 rounded-2xl border border-border bg-card p-4 w-28 hover:border-primary/40 transition"
             >
               <div className="size-14 rounded-xl bg-white flex items-center justify-center p-1.5 shadow-sm">
-                <img
-                  src={m.logo}
-                  alt={`${m.name} logo`}
-                  className="w-full h-full object-contain"
-                />
+                <img src={m.logo} alt={`${m.name} logo`} className="w-full h-full object-contain" />
               </div>
-              <span className="text-xs font-semibold text-foreground tracking-wide">
-                {m.name}
-              </span>
+              <span className="text-xs font-semibold text-foreground tracking-wide">{m.name}</span>
             </div>
           ))}
         </div>

@@ -67,7 +67,6 @@ export function Hero() {
       {/* ── Content ── */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-16 py-10 md:py-32">
         <div className="max-w-xl">
-
           {/* Eyebrow */}
           <p
             className={`text-emerald-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4 transition-all duration-700 ${
@@ -83,9 +82,7 @@ export function Hero() {
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Hi, I'm{" "}
-            <span className="text-emerald-400">Dinuka</span>{" "}
-            Nirman
+            Hi, I'm <span className="text-emerald-400">Dinuka</span> Nirman
           </h1>
 
           {/* Typewriter role */}
@@ -94,8 +91,7 @@ export function Hero() {
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            I am a{" "}
-            <span className="text-emerald-400 font-semibold">{text}</span>
+            I am a <span className="text-emerald-400 font-semibold">{text}</span>
             <span className="inline-block w-0.5 h-5 bg-emerald-400 ml-0.5 align-middle animate-pulse" />
           </p>
 
@@ -105,8 +101,8 @@ export function Hero() {
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            I am a mechatronic engineer passionate about bringing autonomous
-            systems and creative design to life.
+            I am a mechatronic engineer passionate about bringing autonomous systems and creative
+            design to life.
           </p>
 
           {/* CTA */}

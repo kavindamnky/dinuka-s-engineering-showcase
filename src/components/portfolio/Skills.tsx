@@ -1,45 +1,39 @@
 const CDN = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
-const SI  = "https://cdn.simpleicons.org";
+const SI = "https://cdn.simpleicons.org";
 
 // All skills in a flat list – displayed as two flowing rows of green logos
 const SKILLS = [
   // Languages & Software
-  { name: "Python",        logo: `${CDN}/python/python-original.svg` },
-  { name: "C++",           logo: `${CDN}/cplusplus/cplusplus-original.svg` },
-  { name: "MATLAB",        logo: `${CDN}/matlab/matlab-original.svg` },
-  { name: "ROS",           logo: `${SI}/ros/ffffff` },
-  { name: "Linux",         logo: `${CDN}/linux/linux-original.svg` },
+  { name: "Python", logo: `${CDN}/python/python-original.svg` },
+  { name: "C++", logo: `${CDN}/cplusplus/cplusplus-original.svg` },
+  { name: "MATLAB", logo: `${CDN}/matlab/matlab-original.svg` },
+  { name: "ROS", logo: `${SI}/ros/ffffff` },
+  { name: "Linux", logo: `${CDN}/linux/linux-original.svg` },
   // CAD & Engineering
-  { name: "SolidWorks",    logo: `${SI}/solidworks/ffffff` },
-  { name: "Fusion 360",    logo: `${SI}/autodesk/ffffff` },
-  { name: "AutoCAD",       logo: `${CDN}/autocad/autocad-original.svg` },
-  { name: "Arduino",       logo: `${CDN}/arduino/arduino-original.svg` },
-  { name: "Raspberry Pi",  logo: `${CDN}/raspberrypi/raspberrypi-original.svg` },
+  { name: "SolidWorks", logo: `${SI}/solidworks/ffffff` },
+  { name: "Fusion 360", logo: `${SI}/autodesk/ffffff` },
+  { name: "AutoCAD", logo: `${CDN}/autocad/autocad-original.svg` },
+  { name: "Arduino", logo: `${CDN}/arduino/arduino-original.svg` },
+  { name: "Raspberry Pi", logo: `${CDN}/raspberrypi/raspberrypi-original.svg` },
   // Creative & Dev
-  { name: "Blender",       logo: `${CDN}/blender/blender-original.svg` },
+  { name: "Blender", logo: `${CDN}/blender/blender-original.svg` },
   { name: "Unreal Engine", logo: `${CDN}/unrealengine/unrealengine-original.svg` },
-  { name: "Photoshop",     logo: `${CDN}/photoshop/photoshop-original.svg` },
-  { name: "Premiere Pro",  logo: `${CDN}/premierepro/premierepro-original.svg` },
+  { name: "Photoshop", logo: `${CDN}/photoshop/photoshop-original.svg` },
+  { name: "Premiere Pro", logo: `${CDN}/premierepro/premierepro-original.svg` },
   { name: "After Effects", logo: `${CDN}/aftereffects/aftereffects-original.svg` },
-  { name: "Illustrator",   logo: `${CDN}/illustrator/illustrator-plain.svg` },
-  { name: "GitHub",        logo: `${CDN}/github/github-original.svg` },
-  { name: "GitLab",        logo: `${CDN}/gitlab/gitlab-original.svg` },
+  { name: "Illustrator", logo: `${CDN}/illustrator/illustrator-plain.svg` },
+  { name: "GitHub", logo: `${CDN}/github/github-original.svg` },
+  { name: "GitLab", logo: `${CDN}/gitlab/gitlab-original.svg` },
 ];
-
-
 
 export function Skills() {
   return (
-    <section
-      id="skills"
-      className="relative bg-black py-24 px-6 md:px-16 overflow-hidden"
-    >
+    <section id="skills" className="relative bg-black py-24 px-6 md:px-16 overflow-hidden">
       {/* Glow blobs */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
       <div className="relative max-w-5xl mx-auto text-center">
-
         {/* Eyebrow */}
         <p className="inline-flex items-center gap-3 text-emerald-400 text-xs font-semibold uppercase tracking-[0.25em] mb-6">
           <span className="inline-block w-8 h-px bg-emerald-400" />
@@ -55,11 +49,7 @@ export function Skills() {
         {/* Flat logo grid — all emerald green */}
         <div className="flex flex-wrap justify-center gap-x-10 gap-y-10">
           {SKILLS.map((s) => (
-            <div
-              key={s.name}
-              className="group flex flex-col items-center gap-3"
-              title={s.name}
-            >
+            <div key={s.name} className="group flex flex-col items-center gap-3" title={s.name}>
               <img
                 src={s.logo}
                 alt={s.name}
