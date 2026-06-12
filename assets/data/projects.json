@@ -1,0 +1,20 @@
+[
+  {
+    "id": "proj1",
+    "title": "Awesome Project One",
+    "shortDesc": "A brief overview of the first awesome project.",
+    "longDesc": "This project demonstrates cutting‑edge technology and sleek design. It includes several key features and showcases impressive results.",
+    "images": ["assets/images/placeholders/placeholder1.jpg", "assets/images/placeholders/placeholder2.jpg"],
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "details": ["Feature A", "Feature B", "Responsive design", "Cross‑platform support"]
+  },
+  {
+    "id": "proj2",
+    "title": "Stunning Project Two",
+    "shortDesc": "An overview of the second stunning project.",
+    "longDesc": "The second project focuses on performance optimization and elegant UI interactions.",
+    "images": ["assets/images/placeholders/placeholder3.jpg"],
+    "videoUrl": "",
+    "details": ["Performance tuning", "Micro‑animations", "Accessibility compliant"]
+  }
+]
