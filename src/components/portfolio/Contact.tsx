@@ -24,14 +24,15 @@ export function Contact() {
   return (
     <Section id="contact" eyebrow="Get in touch" title="Let's build something.">
       <div className="grid lg:grid-cols-5 gap-10">
-        <div className="lg:col-span-2 space-y-4">
-          {LINKS.map((l) => (
+        <div className="lg:col-span-2 space-y-4 reveal-item-left delay-100">
+          {LINKS.map((l, index) => (
             <a
               key={l.label}
               href={l.href}
               target={l.href.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
               className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:border-primary/40 hover:bg-primary-soft/30 transition group"
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               <div className="size-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition">
                 <l.icon className="size-4" />
@@ -43,7 +44,7 @@ export function Contact() {
 
         <form
           onSubmit={onSubmit}
-          className="lg:col-span-3 rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4"
+          className="lg:col-span-3 rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4 reveal-item-right delay-200"
         >
           <div className="grid md:grid-cols-2 gap-4">
             <Field label="Name" name="name" placeholder="Your name" />

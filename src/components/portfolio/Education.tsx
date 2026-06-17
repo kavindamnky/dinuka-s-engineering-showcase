@@ -18,7 +18,7 @@ export function Education() {
   return (
     <Section id="education" eyebrow="Background" title="Education & affiliations.">
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-border bg-card p-7 flex gap-5 items-start">
+        <div className="rounded-2xl border border-border bg-card p-7 flex gap-5 items-start reveal-item delay-100">
           <div className="size-16 rounded-xl bg-white flex items-center justify-center shrink-0 p-1.5 shadow-sm">
             <img
               src="https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/images.png"
@@ -38,7 +38,7 @@ export function Education() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-7">
+        <div className="rounded-2xl border border-border bg-card p-7 reveal-item delay-200">
           <h3 className="font-display font-semibold text-lg mb-5">Extracurricular</h3>
           <ul className="space-y-4">
             {ACTIVITIES.map((a) => (
@@ -56,15 +56,16 @@ export function Education() {
         </div>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-10 reveal-item delay-300">
         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
           Professional Memberships
         </p>
         <div className="flex flex-wrap gap-4">
-          {MEMBERSHIPS.map((m) => (
+          {MEMBERSHIPS.map((m, index) => (
             <div
               key={m.name}
-              className="flex flex-col items-center gap-2.5 rounded-2xl border border-border bg-card p-4 w-28 hover:border-primary/40 transition"
+              className="flex flex-col items-center gap-2.5 rounded-2xl border border-border bg-card p-4 w-28 hover:border-primary/40 transition reveal-item"
+              style={{ transitionDelay: `${(index + 3) * 100}ms` }}
             >
               <div className="size-14 rounded-xl bg-white flex items-center justify-center p-1.5 shadow-sm">
                 <img src={m.logo} alt={`${m.name} logo`} className="w-full h-full object-contain" />

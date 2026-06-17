@@ -186,3 +186,92 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Scroll Snap for Section-to-Section Navigation */
+@media (min-width: 768px) {
+  html {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 80px; /* Account for fixed navigation bar */
+    scroll-behavior: smooth;
+  }
+
+  section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* Scroll Reveal ("Coming") Animations */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.is-visible .reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-item-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition:
+    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.is-visible .reveal-item-left {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-item-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition:
+    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.is-visible .reveal-item-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-item-zoom {
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.is-visible .reveal-item-zoom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Delay helpers to ensure beautiful staggered animations */
+.delay-100 {
+  transition-delay: 100ms !important;
+}
+.delay-200 {
+  transition-delay: 200ms !important;
+}
+.delay-300 {
+  transition-delay: 300ms !important;
+}
+.delay-400 {
+  transition-delay: 400ms !important;
+}
+.delay-500 {
+  transition-delay: 500ms !important;
+}
+.delay-600 {
+  transition-delay: 600ms !important;
+}
+.delay-700 {
+  transition-delay: 700ms !important;
+}
+.delay-800 {
+  transition-delay: 800ms !important;
+}

@@ -75,7 +75,7 @@ export function Projects() {
   return (
     <Section id="projects" eyebrow="Selected Work" title="Projects.">
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PROJECTS.map((p) => {
+        {PROJECTS.map((p, index) => {
           const badges = getProjectBadges(p.id);
           const duration = getProjectDurationText(p.id);
 
@@ -83,7 +83,8 @@ export function Projects() {
             <article
               key={p.no}
               onClick={() => setSelectedProject(p)}
-              className="group cursor-pointer rounded-2xl border border-border/40 bg-card/45 backdrop-blur-xs overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/40 flex flex-col justify-between"
+              className="group cursor-pointer rounded-2xl border border-border/40 bg-card/45 backdrop-blur-xs overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/40 flex flex-col justify-between reveal-item"
+              style={{ transitionDelay: `${(index + 1) * 150}ms` }}
             >
               {/* Top Image Thumbnail Area */}
               <div className="relative w-full aspect-video overflow-hidden border-b border-border/20 bg-zinc-950">

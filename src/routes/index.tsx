@@ -6,6 +6,8 @@ import { Skills } from "@/components/portfolio/Skills";
 import { Projects } from "@/components/portfolio/Projects";
 import { Education } from "@/components/portfolio/Education";
 import { Contact } from "@/components/portfolio/Contact";
+import { ScrollProvider } from "@/components/portfolio/ScrollContext";
+import { SidebarNav } from "@/components/portfolio/SidebarNav";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,17 +30,20 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Education />
-      <Skills />
-      <Contact />
-      <footer className="border-t border-border py-8 px-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Dinuka Nirman. Crafted with engineering & care.
-      </footer>
-    </main>
+    <ScrollProvider>
+      <main className="min-h-screen bg-background text-foreground">
+        <Navbar />
+        <SidebarNav />
+        <Hero />
+        <About />
+        <Projects />
+        <Education />
+        <Skills />
+        <Contact />
+        <footer className="border-t border-border py-8 px-6 text-right text-sm text-muted-foreground">
+          © {new Date().getFullYear()} Kavinda-dev. All Rights Reserved.
+        </footer>
+      </main>
+    </ScrollProvider>
   );
 }

@@ -58,18 +58,18 @@ export function Hero() {
         <img
           src={IMAGE_URL}
           alt="Dinuka Nirman"
-          className="w-full max-h-[55vw] object-cover object-top"
+          className="w-full max-h-[75vw] object-cover object-top"
         />
         {/* fade bottom edge into black */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/80 to-transparent" />
       </div>
 
       {/* ── Content ── */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-16 py-10 md:py-32">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-16 pt-6 pb-20 md:py-32">
         <div className="max-w-xl">
           {/* Eyebrow */}
           <p
-            className={`text-emerald-400 text-sm font-semibold tracking-[0.2em] uppercase mb-4 transition-all duration-700 ${
+            className={`text-emerald-400 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-4 transition-all duration-700 ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -78,7 +78,7 @@ export function Hero() {
 
           {/* Name */}
           <h1
-            className={`text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight tracking-tight transition-all duration-700 delay-100 ${
+            className={`text-3xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight tracking-tight transition-all duration-700 delay-100 ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -87,7 +87,7 @@ export function Hero() {
 
           {/* Typewriter role */}
           <p
-            className={`mt-5 text-xl sm:text-2xl text-white font-normal min-h-8 transition-all duration-700 delay-200 ${
+            className={`mt-5 text-[17px] sm:text-xl md:text-2xl text-white font-normal min-h-8 transition-all duration-700 delay-200 ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -107,7 +107,7 @@ export function Hero() {
 
           {/* CTA */}
           <div
-            className={`mt-8 md:mt-10 flex flex-wrap gap-4 transition-all duration-700 delay-[400ms] ${
+            className={`mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 transition-all duration-700 delay-[400ms] ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -117,7 +117,7 @@ export function Hero() {
                 e.preventDefault();
                 document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="inline-block bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold tracking-widest uppercase px-8 py-4 rounded transition-all duration-300 hover:shadow-[0_0_24px_rgba(52,211,153,0.4)] hover:-translate-y-0.5"
+              className="w-full sm:w-auto text-center inline-block bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold tracking-widest uppercase px-8 py-4 rounded transition-all duration-300 hover:shadow-[0_0_24px_rgba(52,211,153,0.4)] hover:-translate-y-0.5"
             >
               Connect with me
             </a>
@@ -127,7 +127,7 @@ export function Hero() {
                 e.preventDefault();
                 document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="inline-block border border-white/20 hover:border-emerald-400/60 text-white text-xs font-bold tracking-widest uppercase px-8 py-4 rounded transition-all duration-300 hover:bg-white/5 hover:-translate-y-0.5"
+              className="w-full sm:w-auto text-center inline-block border border-white/20 hover:border-emerald-400/60 text-white text-xs font-bold tracking-widest uppercase px-8 py-4 rounded transition-all duration-300 hover:bg-white/5 hover:-translate-y-0.5"
             >
               View projects
             </a>

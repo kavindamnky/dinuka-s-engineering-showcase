@@ -10,9 +10,12 @@ const SKILLS = [
   { name: "ROS", logo: `${SI}/ros/ffffff` },
   { name: "Linux", logo: `${CDN}/linux/linux-original.svg` },
   // CAD & Engineering
-  { name: "SolidWorks", logo: `${SI}/solidworks/ffffff` },
+  {
+    name: "SolidWorks",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/f/fd/SolidWorks_Logo.svg",
+  },
   { name: "Fusion 360", logo: `${SI}/autodesk/ffffff` },
-  { name: "AutoCAD", logo: `${CDN}/autocad/autocad-original.svg` },
+  { name: "AutoCAD", logo: `${SI}/autocad/ffffff` },
   { name: "Arduino", logo: `${CDN}/arduino/arduino-original.svg` },
   { name: "Raspberry Pi", logo: `${CDN}/raspberrypi/raspberrypi-original.svg` },
   // Creative & Dev
@@ -26,30 +29,43 @@ const SKILLS = [
   { name: "GitLab", logo: `${CDN}/gitlab/gitlab-original.svg` },
 ];
 
+import { useScrollReveal } from "./useScrollReveal";
+
 export function Skills() {
+  const { ref, className } = useScrollReveal(0.12);
+
   return (
-    <section id="skills" className="relative bg-black py-24 px-6 md:px-16 overflow-hidden">
+    <section
+      ref={ref}
+      id="skills"
+      className={`relative bg-black py-24 px-6 md:px-16 overflow-hidden ${className}`}
+    >
       {/* Glow blobs */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
       <div className="relative max-w-5xl mx-auto text-center">
         {/* Eyebrow */}
-        <p className="inline-flex items-center gap-3 text-emerald-400 text-xs font-semibold uppercase tracking-[0.25em] mb-6">
+        <p className="inline-flex items-center gap-3 text-emerald-400 text-xs font-semibold uppercase tracking-[0.25em] mb-6 reveal-item delay-100">
           <span className="inline-block w-8 h-px bg-emerald-400" />
           Toolkit
           <span className="inline-block w-8 h-px bg-emerald-400" />
         </p>
 
         {/* Title */}
-        <h2 className="text-white text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-16">
+        <h2 className="text-white text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-16 reveal-item delay-200">
           TECHNICAL <span className="text-emerald-400">SKILLS.</span>
         </h2>
 
         {/* Flat logo grid — all emerald green */}
         <div className="flex flex-wrap justify-center gap-x-10 gap-y-10">
-          {SKILLS.map((s) => (
-            <div key={s.name} className="group flex flex-col items-center gap-3" title={s.name}>
+          {SKILLS.map((s, index) => (
+            <div
+              key={s.name}
+              className="group flex flex-col items-center gap-3 reveal-item-zoom"
+              style={{ transitionDelay: `${(index % 8) * 60 + 200}ms` }}
+              title={s.name}
+            >
               <img
                 src={s.logo}
                 alt={s.name}
@@ -72,7 +88,7 @@ export function Skills() {
         </div>
 
         {/* Bottom accent */}
-        <div className="flex items-center justify-center gap-2 pt-16">
+        <div className="flex items-center justify-center gap-2 pt-16 reveal-item delay-500">
           <div className="w-10 h-px bg-emerald-500" />
           <div className="w-3 h-px bg-emerald-500/50" />
           <div className="w-1.5 h-px bg-emerald-500/30" />
