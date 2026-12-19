@@ -65,7 +65,6 @@ export const PROJECTS: Project[] = [
       "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/WhatsAppImage2026-05-27at11.32.28PM(1).jpeg",
       "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/WhatsAppImage2026-05-27at11.32.28PM.jpeg",
     ],
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     githubUrl: "https://github.com/dinukanirman/industrial-gas-smoke-detection",
   },
   {
@@ -107,12 +106,11 @@ export const PROJECTS: Project[] = [
       "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&q=80&w=1200",
       "https://images.unsplash.com/photo-1517055720413-77a2702f583a?auto=format&fit=crop&q=80&w=1200",
     ],
-    // videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     // githubUrl: "https://github.com/dinukanirman/micromouse-solver"
   },
   {
     id: "wall-following-robot-dispenser",
-    no: "04",
+    no: "03",
     title: "Wall-Following Robot with Ball Dispenser",
     domain: "Mechatronic System Design",
     timeline: "Jan 2025 - Jan 2025",
@@ -152,12 +150,11 @@ export const PROJECTS: Project[] = [
       "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/WhatsAppImage2026-05-27at11.55.54PM(1).jpeg",
       "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/WhatsAppImage2026-05-27at11.55.54PM.jpeg",
     ],
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     githubUrl: "https://github.com/dinukanirman/wall-follower-dispenser",
   },
   {
     id: "autonomous-campus-delivery-vending-robot",
-    no: "05",
+    no: "04",
     title: "Autonomous Campus Delivery & Vending Robot",
     domain: "Mechatronic System Design",
     timeline: "Jan 2026 - Jan 2026",

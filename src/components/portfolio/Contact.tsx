@@ -1,108 +1,132 @@
 import { useState, type FormEvent } from "react";
-import { Section } from "./Section";
-import { Mail, Phone, Linkedin, Send } from "lucide-react";
+import { Check, Copy, Linkedin, Phone } from "lucide-react";
 
-const LINKS = [
-  { icon: Mail, label: "Adv.dinuka@gmail.com", href: "mailto:Adv.dinuka@gmail.com" },
-  { icon: Phone, label: "0721 741 038", href: "tel:0721741038" },
-  {
-    icon: Linkedin,
-    label: "linkedin.com/in/dinuka-nirman-32b288229",
-    href: "https://linkedin.com/in/dinuka-nirman-32b288229",
-  },
-];
+const EMAIL = "Adv.dinuka@gmail.com";
+const PHONE_DISPLAY = "+94 72 174 1038";
+const PHONE_HREF = "tel:+94721741038";
+const LINKEDIN = "https://linkedin.com/in/dinuka-nirman-32b288229";
 
 export function Contact() {
-  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const onSubmit = (e: FormEvent) => {
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  // There is no mail server behind this site, so the form hands the message to
+  // the visitor's own email app instead of pretending to send it.
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => setSent(false), 3500);
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const subject = `Portfolio enquiry from ${name || "a visitor"}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(message)}`;
   };
 
   return (
-    <Section id="contact" eyebrow="Get in touch" title="Let's build something.">
-      <div className="grid lg:grid-cols-5 gap-10">
-        <div className="lg:col-span-2 space-y-4 reveal-item-left delay-100">
-          {LINKS.map((l, index) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target={l.href.startsWith("http") ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:border-primary/40 hover:bg-primary-soft/30 transition group"
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div className="size-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition">
-                <l.icon className="size-4" />
+    <section id="contact" className="bg-ink py-20 text-paper md:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div aria-hidden className="hazard-stripe mb-10 h-2 w-24" />
+        <div className="grid gap-14 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-6">
+            <h2 className="font-wide text-[clamp(2rem,5vw,3.25rem)] font-extrabold leading-[1.02]">
+              Let's build something
+            </h2>
+            <p className="mt-5 max-w-[32rem] text-lg leading-relaxed text-paper/75">
+              Internships, freelance hardware or CAD work, or a robotics idea you want to test.
+              Email is the fastest way to reach me.
+            </p>
+
+            <div className="mt-10">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="break-all font-wide text-[clamp(1.35rem,3.4vw,2rem)] font-bold text-hazard underline decoration-hazard/40 underline-offset-[6px] hover:decoration-hazard"
+              >
+                {EMAIL}
+              </a>
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex h-11 items-center gap-2 rounded-sm border border-paper/40 px-4 text-[15px] transition-colors hover:border-paper"
+                >
+                  {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+                  <span aria-live="polite">{copied ? "Email copied" : "Copy email"}</span>
+                </button>
               </div>
-              <span className="text-sm break-all">{l.label}</span>
-            </a>
-          ))}
+            </div>
+
+            <ul className="mt-10 space-y-1 border-t border-paper/20 pt-6 text-[17px]">
+              <li>
+                <a
+                  href={PHONE_HREF}
+                  className="flex min-h-12 items-center gap-3 text-paper/90 hover:text-hazard"
+                >
+                  <Phone className="size-5 text-paper/60" />
+                  {PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={LINKEDIN}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-12 items-center gap-3 text-paper/90 hover:text-hazard"
+                >
+                  <Linkedin className="size-5 text-paper/60" />
+                  LinkedIn profile
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <form onSubmit={onSubmit} className="space-y-5 md:col-span-6">
+            <div>
+              <label htmlFor="c-name" className="block text-[15px] text-paper/75">
+                Your name
+              </label>
+              <input
+                id="c-name"
+                name="name"
+                autoComplete="name"
+                required
+                className="mt-2 h-12 w-full rounded-sm border border-paper/30 bg-paper/5 px-4 text-[17px] text-paper outline-none placeholder:text-paper/35 focus:border-hazard"
+              />
+            </div>
+            <div>
+              <label htmlFor="c-message" className="block text-[15px] text-paper/75">
+                Message
+              </label>
+              <textarea
+                id="c-message"
+                name="message"
+                rows={6}
+                required
+                placeholder="What are you working on?"
+                className="mt-2 w-full resize-y rounded-sm border border-paper/30 bg-paper/5 px-4 py-3 text-[17px] text-paper outline-none placeholder:text-paper/35 focus:border-hazard"
+              />
+            </div>
+            <button
+              type="submit"
+              className="inline-flex h-14 w-full items-center justify-center rounded-sm bg-hazard px-7 text-base font-semibold text-ink transition-colors hover:bg-[#ffcd2e] sm:w-auto"
+            >
+              Write the email
+            </button>
+            <p className="text-[14px] text-paper/55">
+              This opens your email app with your message filled in, ready to send.
+            </p>
+          </form>
         </div>
-
-        <form
-          onSubmit={onSubmit}
-          className="lg:col-span-3 rounded-2xl border border-border bg-card p-6 md:p-8 space-y-4 reveal-item-right delay-200"
-        >
-          <div className="grid md:grid-cols-2 gap-4">
-            <Field label="Name" name="name" placeholder="Your name" />
-            <Field label="Email" name="email" type="email" placeholder="you@email.com" />
-          </div>
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Message
-            </label>
-            <textarea
-              name="message"
-              rows={5}
-              required
-              placeholder="Tell me about your project..."
-              className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"
-            />
-          </div>
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary-glow hover:-translate-y-0.5 transition"
-          >
-            {sent ? (
-              "Message sent ✓"
-            ) : (
-              <>
-                Send message <Send className="size-4" />
-              </>
-            )}
-          </button>
-        </form>
       </div>
-    </Section>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type = "text",
-  placeholder,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  placeholder: string;
-}) {
-  return (
-    <div>
-      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        {label}
-      </label>
-      <input
-        type={type}
-        name={name}
-        required
-        placeholder={placeholder}
-        className="mt-2 w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-      />
-    </div>
+    </section>
   );
 }

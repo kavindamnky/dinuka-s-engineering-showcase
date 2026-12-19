@@ -1,149 +1,111 @@
-import { useEffect, useState } from "react";
+const PORTRAIT_URL = "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/Unt2.png";
 
-const ROLES = ["UG Mechatronic Engineer", "3D Artist", "Designer"];
-const IMAGE_URL = "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/Unt2.png";
+const TITLE_BLOCK = [
+  { label: "Discipline", value: "Mechatronics engineering" },
+  { label: "Studying at", value: "SLIIT, Sri Lanka" },
+  { label: "Works with", value: "ROS 2, embedded C++, SolidWorks" },
+  { label: "Status", value: "Open to new opportunities" },
+];
 
 export function Hero() {
-  const [text, setText] = useState("");
-  const [roleIdx, setRoleIdx] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 100);
-    return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    const current = ROLES[roleIdx];
-    const speed = deleting ? 40 : 80;
-    const timeout = setTimeout(() => {
-      if (!deleting) {
-        const next = current.slice(0, text.length + 1);
-        setText(next);
-        if (next === current) setTimeout(() => setDeleting(true), 1400);
-      } else {
-        const next = current.slice(0, text.length - 1);
-        setText(next);
-        if (next === "") {
-          setDeleting(false);
-          setRoleIdx((i) => (i + 1) % ROLES.length);
-        }
-      }
-    }, speed);
-    return () => clearTimeout(timeout);
-  }, [text, deleting, roleIdx]);
-
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex flex-col md:flex-row items-center overflow-hidden bg-black"
-    >
-      {/* ── DESKTOP: right-anchored background photo ── */}
+    <section id="top" className="relative overflow-hidden drafting-grid">
+      {/* Fade the grid out towards the bottom so the next section starts clean */}
       <div
-        className="hidden md:block absolute inset-0 bg-no-repeat"
-        style={{
-          backgroundImage: `url('${IMAGE_URL}')`,
-          backgroundSize: "contain",
-          backgroundPosition: "right center",
-        }}
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-paper"
       />
 
-      {/* ── DESKTOP: gradient overlay ── */}
-      <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/10" />
-      <div className="hidden md:block absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
-
-      {/* ── MOBILE: stacked photo at top ── */}
-      <div className="md:hidden w-full relative shrink-0">
-        <img
-          src={IMAGE_URL}
-          alt="Dinuka Nirman"
-          className="w-full max-h-[75vw] object-cover object-top"
-        />
-        {/* fade bottom edge into black */}
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/80 to-transparent" />
-      </div>
-
-      {/* ── Content ── */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-16 pt-6 pb-20 md:py-32">
-        <div className="max-w-xl">
-          {/* Eyebrow */}
-          <p
-            className={`text-emerald-400 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-4 transition-all duration-700 ${
-              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            Welcome to my portfolio
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-8 pt-28 sm:px-8 md:pt-36 lg:grid-cols-12 lg:gap-10 lg:pb-12">
+        <div className="lg:col-span-7 lg:pt-6">
+          <p className="text-[15px] text-graphite sm:text-base">
+            Mechatronics engineer and 3D artist
           </p>
 
-          {/* Name */}
-          <h1
-            className={`text-3xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight tracking-tight transition-all duration-700 delay-100 ${
-              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            Hi, I'm <span className="text-emerald-400">Dinuka</span> Nirman
+          <h1 className="mt-4 font-wide text-[clamp(3rem,11vw,6.25rem)] font-black leading-[0.9] text-ink">
+            <span className="inline-block">
+              Dinuka
+              <br />
+              Nirman
+              {/* Dimension line measuring the name, drawn in once on load */}
+              <span aria-hidden className="mt-5 flex items-center gap-0 text-ink">
+                <span className="h-4 w-px bg-ink" />
+                <span className="dim-line relative h-px flex-1 bg-ink">
+                  <span className="absolute -left-px -top-[3px] border-y-[3.5px] border-r-[8px] border-y-transparent border-r-ink" />
+                  <span className="absolute -right-px -top-[3px] border-y-[3.5px] border-l-[8px] border-y-transparent border-l-ink" />
+                </span>
+                <span className="h-4 w-px bg-ink" />
+              </span>
+            </span>
           </h1>
-
-          {/* Typewriter role */}
           <p
-            className={`mt-5 text-[17px] sm:text-xl md:text-2xl text-white font-normal min-h-8 transition-all duration-700 delay-200 ${
-              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            aria-hidden
+            className="dim-label -mt-1 font-narrow text-[13px] font-medium text-graphite"
           >
-            I am a <span className="text-emerald-400 font-semibold">{text}</span>
-            <span className="inline-block w-0.5 h-5 bg-emerald-400 ml-0.5 align-middle animate-pulse" />
+            Robotics, embedded systems and machine design
           </p>
 
-          {/* Bio */}
-          <p
-            className={`mt-5 text-sm sm:text-base text-white/60 max-w-md leading-relaxed transition-all duration-700 delay-300 ${
-              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            I am a mechatronic engineer passionate about bringing autonomous systems and creative
-            design to life.
+          <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink/85 sm:text-xl">
+            I design and build autonomous robots, industrial sensor systems and the mechanical parts
+            that hold them together, from the first CAD sketch to the soldered board.
           </p>
 
-          {/* CTA */}
-          <div
-            className={`mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 transition-all duration-700 delay-[400ms] ${
-              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="w-full sm:w-auto text-center inline-block bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold tracking-widest uppercase px-8 py-4 rounded transition-all duration-300 hover:shadow-[0_0_24px_rgba(52,211,153,0.4)] hover:-translate-y-0.5"
-            >
-              Connect with me
-            </a>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               href="#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="w-full sm:w-auto text-center inline-block border border-white/20 hover:border-emerald-400/60 text-white text-xs font-bold tracking-widest uppercase px-8 py-4 rounded transition-all duration-300 hover:bg-white/5 hover:-translate-y-0.5"
+              className="inline-flex h-14 items-center justify-center rounded-sm bg-hazard px-7 text-base font-semibold text-ink shadow-[inset_0_-3px_0_rgba(23,32,46,0.25)] transition-colors hover:bg-[#ffcd2e]"
             >
-              View projects
+              See my projects
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex h-14 items-center justify-center rounded-sm border border-ink px-7 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+            >
+              Get in touch
             </a>
           </div>
         </div>
-      </div>
 
-      {/* ── Scroll indicator (desktop only) ── */}
-      <div
-        className={`hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-1 transition-all duration-700 delay-[600ms] ${
-          mounted ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <span className="text-white/30 text-[10px] tracking-widest uppercase">Scroll</span>
-        <span className="w-px h-10 bg-gradient-to-b from-white/30 to-transparent animate-pulse" />
+        {/* Portrait framed like a drawing viewport, with a title block underneath */}
+        <figure className="lg:col-span-5">
+          <div className="relative border border-ink bg-paper-deep p-2">
+            <CornerMarks />
+            <img
+              src={PORTRAIT_URL}
+              alt="Dinuka Nirman"
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              className="aspect-[4/3] w-full object-cover object-[78%_50%] sm:aspect-[5/4] lg:aspect-[4/5]"
+            />
+          </div>
+          <dl className="grid grid-cols-2 border-x border-b border-ink text-[14px]">
+            {TITLE_BLOCK.map((row, i) => (
+              <div
+                key={row.label}
+                className={`px-3 py-2.5 ${i % 2 === 0 ? "border-r border-ink" : ""} ${
+                  i < 2 ? "border-b border-ink" : ""
+                }`}
+              >
+                <dt className="font-narrow text-[12px] text-graphite">{row.label}</dt>
+                <dd className="mt-0.5 font-medium leading-snug text-ink">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </figure>
       </div>
     </section>
+  );
+}
+
+function CornerMarks() {
+  const base = "pointer-events-none absolute size-4 border-ink";
+  return (
+    <>
+      <span aria-hidden className={`${base} -left-2 -top-2 border-l-2 border-t-2`} />
+      <span aria-hidden className={`${base} -right-2 -top-2 border-r-2 border-t-2`} />
+      <span aria-hidden className={`${base} -bottom-2 -left-2 border-b-2 border-l-2`} />
+      <span aria-hidden className={`${base} -bottom-2 -right-2 border-b-2 border-r-2`} />
+    </>
   );
 }

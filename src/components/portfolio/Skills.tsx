@@ -1,99 +1,100 @@
-const CDN = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
-const SI = "https://cdn.simpleicons.org";
+import { Link } from "@tanstack/react-router";
+import { PROJECTS } from "@/lib/projectData";
+import { Section } from "./Section";
 
-// All skills in a flat list – displayed as two flowing rows of green logos
-const SKILLS = [
-  // Languages & Software
-  { name: "Python", logo: `${CDN}/python/python-original.svg` },
-  { name: "C++", logo: `${CDN}/cplusplus/cplusplus-original.svg` },
-  { name: "MATLAB", logo: `${CDN}/matlab/matlab-original.svg` },
-  { name: "ROS", logo: `${SI}/ros/ffffff` },
-  { name: "Linux", logo: `${CDN}/linux/linux-original.svg` },
-  // CAD & Engineering
+/**
+ * Skills grouped by what they're used for. `match` lists words to look for in
+ * each project's tech stack, so every group can link to the projects that use it.
+ */
+const GROUPS = [
   {
-    name: "SolidWorks",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/f/fd/SolidWorks_Logo.svg",
+    name: "Robotics and embedded",
+    skills: ["ROS 2", "STM32", "ESP32", "Arduino", "Raspberry Pi", "PCB design (Altium)"],
+    match: ["ros", "stm32", "esp32", "arduino", "raspberry", "altium", "pcb"],
   },
-  { name: "Fusion 360", logo: `${SI}/autodesk/ffffff` },
-  { name: "AutoCAD", logo: `${SI}/autocad/ffffff` },
-  { name: "Arduino", logo: `${CDN}/arduino/arduino-original.svg` },
-  { name: "Raspberry Pi", logo: `${CDN}/raspberrypi/raspberrypi-original.svg` },
-  // Creative & Dev
-  { name: "Blender", logo: `${CDN}/blender/blender-original.svg` },
-  { name: "Unreal Engine", logo: `${CDN}/unrealengine/unrealengine-original.svg` },
-  { name: "Photoshop", logo: `${CDN}/photoshop/photoshop-original.svg` },
-  { name: "Premiere Pro", logo: `${CDN}/premierepro/premierepro-original.svg` },
-  { name: "After Effects", logo: `${CDN}/aftereffects/aftereffects-original.svg` },
-  { name: "Illustrator", logo: `${CDN}/illustrator/illustrator-plain.svg` },
-  { name: "GitHub", logo: `${CDN}/github/github-original.svg` },
-  { name: "GitLab", logo: `${CDN}/gitlab/gitlab-original.svg` },
+  {
+    name: "Programming",
+    skills: ["C and C++", "Python", "MATLAB", "Linux", "Git (GitHub, GitLab)"],
+    match: ["c++", "python", "matlab"],
+  },
+  {
+    name: "CAD and simulation",
+    skills: ["SolidWorks", "Fusion 360", "AutoCAD", "Simulink", "Gazebo and RViz2"],
+    match: ["solidworks", "simulink", "gazebo", "rviz"],
+  },
+  {
+    name: "Visualisation and media",
+    skills: [
+      "Blender",
+      "Unreal Engine",
+      "Photoshop",
+      "Illustrator",
+      "Premiere Pro",
+      "After Effects",
+    ],
+    match: [] as string[],
+  },
 ];
 
-import { useScrollReveal } from "./useScrollReveal";
+function projectsUsing(match: string[]) {
+  if (match.length === 0) return [];
+  return PROJECTS.filter((p) =>
+    p.techStack.some((t) => match.some((m) => t.toLowerCase().includes(m))),
+  );
+}
 
 export function Skills() {
-  const { ref, className } = useScrollReveal(0.12);
-
   return (
-    <section
-      ref={ref}
+    <Section
       id="skills"
-      className={`relative bg-black py-24 px-6 md:px-16 overflow-hidden ${className}`}
+      title="Skills"
+      intro="The tools I reach for, grouped by the job they do. Where a skill shows up in a project, you can jump straight to it."
     >
-      {/* Glow blobs */}
-      <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3 pointer-events-none" />
-
-      <div className="relative max-w-5xl mx-auto text-center">
-        {/* Eyebrow */}
-        <p className="inline-flex items-center gap-3 text-emerald-400 text-xs font-semibold uppercase tracking-[0.25em] mb-6 reveal-item delay-100">
-          <span className="inline-block w-8 h-px bg-emerald-400" />
-          Toolkit
-          <span className="inline-block w-8 h-px bg-emerald-400" />
-        </p>
-
-        {/* Title */}
-        <h2 className="text-white text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-16 reveal-item delay-200">
-          TECHNICAL <span className="text-emerald-400">SKILLS.</span>
-        </h2>
-
-        {/* Flat logo grid — all emerald green */}
-        <div className="flex flex-wrap justify-center gap-x-10 gap-y-10">
-          {SKILLS.map((s, index) => (
-            <div
-              key={s.name}
-              className="group flex flex-col items-center gap-3 reveal-item-zoom"
-              style={{ transitionDelay: `${(index % 8) * 60 + 200}ms` }}
-              title={s.name}
-            >
-              <img
-                src={s.logo}
-                alt={s.name}
-                className="w-12 h-12 object-contain opacity-80"
-                onError={(e) => {
-                  const img = e.target as HTMLImageElement;
-                  img.style.display = "none";
-                  const span = document.createElement("span");
-                  span.textContent = s.name.slice(0, 3).toUpperCase();
-                  span.style.cssText =
-                    "font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);width:48px;height:48px;display:flex;align-items:center;justify-content:center";
-                  img.parentElement?.insertBefore(span, img);
-                }}
-              />
-              <span className="text-[10px] font-medium text-zinc-500 tracking-wide uppercase">
-                {s.name}
-              </span>
+      <div className="divide-y divide-rule border-y border-ink">
+        {GROUPS.map((g) => {
+          const used = projectsUsing(g.match);
+          return (
+            <div key={g.name} className="grid gap-4 py-7 md:grid-cols-12 md:gap-10">
+              <h3 className="font-wide text-lg font-bold leading-snug text-ink md:col-span-4">
+                {g.name}
+              </h3>
+              <div className="md:col-span-8">
+                <ul className="flex flex-wrap gap-2">
+                  {g.skills.map((s) => (
+                    <li
+                      key={s}
+                      className="rounded-sm border border-ink/70 bg-card px-3 py-1.5 text-[15px] text-ink"
+                    >
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+                {used.length === PROJECTS.length ? (
+                  <p className="mt-4 text-[15px] text-graphite">Used in every project above.</p>
+                ) : (
+                  used.length > 0 && (
+                    <p className="mt-4 text-[15px] text-graphite">
+                      Used in{" "}
+                      {used.map((p, i) => (
+                        <span key={p.id}>
+                          <Link
+                            to="/projects/$projectId"
+                            params={{ projectId: p.id }}
+                            className="text-blueprint underline decoration-blueprint/40 underline-offset-4 hover:decoration-blueprint"
+                          >
+                            {p.title}
+                          </Link>
+                          {i < used.length - 2 ? ", " : i === used.length - 2 ? " and " : ""}
+                        </span>
+                      ))}
+                    </p>
+                  )
+                )}
+              </div>
             </div>
-          ))}
-        </div>
-
-        {/* Bottom accent */}
-        <div className="flex items-center justify-center gap-2 pt-16 reveal-item delay-500">
-          <div className="w-10 h-px bg-emerald-500" />
-          <div className="w-3 h-px bg-emerald-500/50" />
-          <div className="w-1.5 h-px bg-emerald-500/30" />
-        </div>
+          );
+        })}
       </div>
-    </section>
+    </Section>
   );
 }

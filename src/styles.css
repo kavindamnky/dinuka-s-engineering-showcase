@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+@import "@fontsource-variable/archivo/wdth.css";
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 
@@ -7,27 +7,19 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
+ * Design system: "drafting sheet"
+ * Paper, ink and graphite carry the page. Hazard yellow (the colour of the
+ * cranes and machines this work is about) is the single accent, used for
+ * primary actions and highlights only. Blueprint blue is for links and focus.
  *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * The shadcn variable names are kept so the ui/ components still work.
  */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -48,94 +40,49 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-rule: var(--rule);
+  --color-hazard: var(--hazard);
+  --color-blueprint: var(--blueprint);
+
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-display: "Archivo Variable", system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.034 264.665);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.034 264.665);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.034 264.665);
-  --primary: oklch(0.6 0.13 162);
-  --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.95 0.05 162);
-  --primary-glow: oklch(0.72 0.14 162);
-  --secondary: oklch(0.97 0.01 247);
-  --secondary-foreground: oklch(0.21 0.034 264.665);
-  --muted: oklch(0.97 0.01 247);
-  --muted-foreground: oklch(0.5 0.02 257);
-  --accent: oklch(0.95 0.05 162);
-  --accent-foreground: oklch(0.35 0.1 162);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
+  --radius: 4px;
 
-.dark {
-  --background: oklch(0.03 0 0); /* Pure deep obsidian black */
-  --foreground: oklch(0.98 0.005 162); /* Warm white with subtle emerald hue */
-  --card: oklch(0.07 0.008 162); /* Rich dark charcoal obsidian card */
-  --card-foreground: oklch(0.95 0.005 162);
-  --popover: oklch(0.07 0.008 162);
-  --popover-foreground: oklch(0.95 0.005 162);
-  --primary: oklch(0.78 0.14 162); /* Vibrant premium emerald green */
-  --primary-foreground: oklch(0.03 0 0); /* Dark text on green background */
-  --primary-soft: oklch(0.16 0.03 162); /* Deep forest green highlight */
-  --primary-glow: oklch(0.85 0.16 162); /* Bright green glow */
-  --secondary: oklch(0.12 0.01 162); /* Obsidian grey secondary */
-  --secondary-foreground: oklch(0.95 0.005 162);
-  --muted: oklch(0.12 0.01 162);
-  --muted-foreground: oklch(0.62 0.015 162); /* Readable soft grey text */
-  --accent: oklch(0.16 0.03 162);
-  --accent-foreground: oklch(0.78 0.14 162);
-  --destructive: oklch(0.55 0.18 25);
-  --destructive-foreground: oklch(0.98 0.005 162);
-  --border: oklch(0.2 0.015 162 / 40%); /* Subtle glowing borders */
-  --input: oklch(0.2 0.015 162 / 20%);
-  --ring: oklch(0.78 0.14 162 / 55%);
-  --chart-1: oklch(0.78 0.14 162);
-  --chart-2: oklch(0.65 0.12 180);
-  --chart-3: oklch(0.85 0.15 100);
-  --chart-4: oklch(0.75 0.2 320);
-  --chart-5: oklch(0.7 0.2 30);
-  --sidebar: oklch(0.07 0.008 162);
-  --sidebar-foreground: oklch(0.95 0.005 162);
-  --sidebar-primary: oklch(0.78 0.14 162);
-  --sidebar-primary-foreground: oklch(0.03 0 0);
-  --sidebar-accent: oklch(0.12 0.01 162);
-  --sidebar-accent-foreground: oklch(0.95 0.005 162);
-  --sidebar-border: oklch(0.2 0.015 162 / 40%);
-  --sidebar-ring: oklch(0.78 0.14 162 / 55%);
+  --paper: #f2f3ef;
+  --paper-deep: #e6e8e2;
+  --ink: #17202e;
+  --graphite: #5a6372;
+  --rule: #c8ccc4;
+  --hazard: #f3bf16;
+  --blueprint: #2c5ba6;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #f8f9f6;
+  --card-foreground: var(--ink);
+  --popover: #f8f9f6;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--graphite);
+  --accent: var(--hazard);
+  --accent-foreground: var(--ink);
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--blueprint);
 }
 
 @layer base {
@@ -143,135 +90,98 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: "Poppins", system-ui, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variation-settings: "wdth" 100;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: "Poppins", sans-serif;
-    letter-spacing: -0.02em;
+  ::selection {
+    background: var(--hazard);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blueprint);
+    outline-offset: 3px;
+  }
+
+  img {
+    max-width: 100%;
   }
 }
 
-@theme inline {
-  --color-primary-soft: var(--primary-soft);
-  --color-primary-glow: var(--primary-glow);
-  --font-display: "Poppins", sans-serif;
-  --font-sans: "Poppins", sans-serif;
+/* Expanded, heavy cut of Archivo for headings and the name. */
+@utility font-wide {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.015em;
 }
 
-@utility dot-grid {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--primary) 35%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
+/* Condensed cut, used for small technical labels in the title block. */
+@utility font-narrow {
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
 }
 
-@utility fade-up {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out;
-}
-@utility fade-up-in {
-  opacity: 1;
-  transform: translateY(0);
+/* Faint drafting grid behind the hero. */
+@utility drafting-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* Scroll Snap for Section-to-Section Navigation */
-@media (min-width: 768px) {
+/* Hazard stripe, used once per page as a marker, never as a background. */
+@utility hazard-stripe {
+  background-image: repeating-linear-gradient(-45deg, var(--hazard) 0 8px, var(--ink) 8px 16px);
+}
+
+/* Dimension line: drawn in once on load, the only ambient motion on the page. */
+.dim-line {
+  transform-origin: left center;
+  animation: dim-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both;
+}
+.dim-label {
+  animation: dim-label 400ms ease-out 1000ms both;
+}
+@keyframes dim-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes dim-label {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-snap-type: y proximity;
-    scroll-padding-top: 80px; /* Account for fixed navigation bar */
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
-
-  section {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-/* Scroll Reveal ("Coming") Animations */
-.reveal-item {
-  opacity: 0;
-  transform: translateY(35px);
-  transition:
-    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
-    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-.is-visible .reveal-item {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-item-left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition:
-    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
-    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-.is-visible .reveal-item-left {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-item-right {
-  opacity: 0;
-  transform: translateX(40px);
-  transition:
-    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
-    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-.is-visible .reveal-item-right {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-item-zoom {
-  opacity: 0;
-  transform: scale(0.92);
-  transition:
-    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
-    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-.is-visible .reveal-item-zoom {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Delay helpers to ensure beautiful staggered animations */
-.delay-100 {
-  transition-delay: 100ms !important;
-}
-.delay-200 {
-  transition-delay: 200ms !important;
-}
-.delay-300 {
-  transition-delay: 300ms !important;
-}
-.delay-400 {
-  transition-delay: 400ms !important;
-}
-.delay-500 {
-  transition-delay: 500ms !important;
-}
-.delay-600 {
-  transition-delay: 600ms !important;
-}
-.delay-700 {
-  transition-delay: 700ms !important;
-}
-.delay-800 {
-  transition-delay: 800ms !important;
 }

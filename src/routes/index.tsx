@@ -7,21 +7,20 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Education } from "@/components/portfolio/Education";
 import { Contact } from "@/components/portfolio/Contact";
 import { ScrollProvider } from "@/components/portfolio/ScrollContext";
-import { SidebarNav } from "@/components/portfolio/SidebarNav";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dinuka Nirman — Mechatronics Engineer & 3D Artist" },
+      { title: "Dinuka Nirman, Mechatronics Engineer" },
       {
         name: "description",
         content:
-          "Portfolio of Dinuka Nirman — Mechatronics Engineering undergraduate, 3D artist, and designer building autonomous robotics and industrial automation systems.",
+          "Dinuka Nirman is a mechatronics engineering undergraduate at SLIIT who designs and builds autonomous robots, industrial sensor systems and mechanical parts.",
       },
-      { property: "og:title", content: "Dinuka Nirman — Portfolio" },
+      { property: "og:title", content: "Dinuka Nirman, Mechatronics Engineer" },
       {
         property: "og:description",
-        content: "Mechatronics engineering, autonomous robotics, and creative design.",
+        content: "Autonomous robots, industrial safety systems and machine design.",
       },
     ],
   }),
@@ -31,19 +30,21 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <ScrollProvider>
+      <Navbar />
       <main className="min-h-screen bg-background text-foreground">
-        <Navbar />
-        <SidebarNav />
         <Hero />
-        <About />
         <Projects />
-        <Education />
+        <About />
         <Skills />
+        <Education />
         <Contact />
-        <footer className="border-t border-border py-8 px-6 text-right text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Kavinda-dev. All Rights Reserved.
-        </footer>
       </main>
+      <footer className="border-t border-paper/15 bg-ink py-8 text-paper/60">
+        <div className="mx-auto flex max-w-6xl flex-col px-5 sm:px-8 gap-2 text-[14px] sm:flex-row sm:justify-between">
+          <span>© {new Date().getFullYear()} Dinuka Nirman</span>
+          <span>Site built by Kavinda-dev</span>
+        </div>
+      </footer>
     </ScrollProvider>
   );
 }
