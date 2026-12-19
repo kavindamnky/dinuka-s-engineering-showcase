@@ -8,10 +8,10 @@ interface ScrollContextType {
 
 const ScrollContext = createContext<ScrollContextType | undefined>(undefined);
 
-const SECTIONS = ["home", "about", "projects", "education", "skills", "contact"];
+const SECTIONS = ["top", "projects", "about", "skills", "education", "contact"];
 
 export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState("top");
   const [isScrolling, setIsScrolling] = useState(false);
 
   useEffect(() => {

@@ -1,78 +1,81 @@
 import { Section } from "./Section";
-import { Users, Award, Shield } from "lucide-react";
 
-const ACTIVITIES = [
-  { icon: Users, role: "Vice President", org: "SLIIT Faculty of Engineering Media Club" },
-  { icon: Award, role: "Media Chairperson", org: "IMechE Student Chapter — SLIIT" },
-  { icon: Award, role: "Media Chairperson", org: "IESL Student Chapter — SLIIT" },
-  { icon: Shield, role: "Non-Commissioned Officer", org: "National Cadet Corps Sri Lanka" },
+const ROLES = [
+  { role: "Vice President", org: "SLIIT Faculty of Engineering Media Club" },
+  { role: "Media Chairperson", org: "IMechE Student Chapter, SLIIT" },
+  { role: "Media Chairperson", org: "IESL Student Chapter, SLIIT" },
+  { role: "Non-Commissioned Officer", org: "National Cadet Corps, Sri Lanka" },
 ];
 
 const MEMBERSHIPS = [
-  { name: "IESL", logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/IESL_1747389764.png" },
-  { name: "IMechE", logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/images.jpg" },
-  { name: "FEMC", logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/FEMClogo(1)copy.png" },
+  {
+    name: "IESL",
+    full: "Institution of Engineers Sri Lanka",
+    logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/IESL_1747389764.png",
+  },
+  {
+    name: "IMechE",
+    full: "Institution of Mechanical Engineers",
+    logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/images.jpg",
+  },
+  {
+    name: "FEMC",
+    full: "Faculty of Engineering Media Club",
+    logo: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/FEMClogo(1)copy.png",
+  },
 ];
 
 export function Education() {
   return (
-    <Section id="education" eyebrow="Background" title="Education & affiliations.">
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-border bg-card p-7 flex gap-5 items-start reveal-item delay-100">
-          <div className="size-16 rounded-xl bg-white flex items-center justify-center shrink-0 p-1.5 shadow-sm">
-            <img
-              src="https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/images.png"
-              alt="SLIIT logo"
-              className="w-full h-full object-contain"
-            />
+    <Section id="education" title="Education and leadership" className="bg-card">
+      <div className="grid gap-12 md:grid-cols-12 md:gap-10">
+        <div className="md:col-span-5">
+          <div className="flex items-start gap-4">
+            <div className="flex size-16 shrink-0 items-center justify-center border border-rule bg-white p-1.5">
+              <img
+                src="https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/images.png"
+                alt="SLIIT"
+                loading="lazy"
+                className="size-full object-contain"
+              />
+            </div>
+            <div>
+              <p className="font-narrow text-[14px] text-graphite">May 2023 to present</p>
+              <h3 className="mt-1 font-wide text-xl font-bold leading-snug text-ink">
+                BSc Engineering (Hons), Mechanical Engineering
+              </h3>
+              <p className="mt-1 text-[16px] text-ink/80">
+                Mechatronics specialisation, Sri Lanka Institute of Information Technology
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
-              SLIIT
-            </p>
-            <h3 className="font-display font-bold text-xl leading-tight">
-              BSc Engineering (Hons) — Mechanical Engineering
-            </h3>
-            <p className="text-sm text-muted-foreground mt-1">Mechatronics Specialisation</p>
-            <p className="text-sm text-muted-foreground mt-3">May 2023 — Present</p>
-          </div>
-        </div>
 
-        <div className="rounded-2xl border border-border bg-card p-7 reveal-item delay-200">
-          <h3 className="font-display font-semibold text-lg mb-5">Extracurricular</h3>
-          <ul className="space-y-4">
-            {ACTIVITIES.map((a) => (
-              <li key={a.org} className="flex items-start gap-3">
-                <div className="size-8 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0 mt-0.5">
-                  <a.icon className="size-4" />
-                </div>
-                <div>
-                  <p className="font-medium text-sm">{a.role}</p>
-                  <p className="text-sm text-muted-foreground">{a.org}</p>
-                </div>
+          <h3 className="mt-12 font-narrow text-[15px] text-graphite">Professional memberships</h3>
+          <ul className="mt-3 space-y-3">
+            {MEMBERSHIPS.map((m) => (
+              <li key={m.name} className="flex items-center gap-3">
+                <span className="flex size-11 shrink-0 items-center justify-center border border-rule bg-white p-1">
+                  <img src={m.logo} alt="" loading="lazy" className="size-full object-contain" />
+                </span>
+                <span className="text-[16px] leading-snug text-ink">
+                  <span className="font-semibold">{m.name}</span>{" "}
+                  <span className="text-graphite">{m.full}</span>
+                </span>
               </li>
             ))}
           </ul>
         </div>
-      </div>
 
-      <div className="mt-10 reveal-item delay-300">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
-          Professional Memberships
-        </p>
-        <div className="flex flex-wrap gap-4">
-          {MEMBERSHIPS.map((m, index) => (
-            <div
-              key={m.name}
-              className="flex flex-col items-center gap-2.5 rounded-2xl border border-border bg-card p-4 w-28 hover:border-primary/40 transition reveal-item"
-              style={{ transitionDelay: `${(index + 3) * 100}ms` }}
-            >
-              <div className="size-14 rounded-xl bg-white flex items-center justify-center p-1.5 shadow-sm">
-                <img src={m.logo} alt={`${m.name} logo`} className="w-full h-full object-contain" />
-              </div>
-              <span className="text-xs font-semibold text-foreground tracking-wide">{m.name}</span>
-            </div>
-          ))}
+        <div className="md:col-span-7">
+          <h3 className="font-narrow text-[15px] text-graphite">Leadership roles</h3>
+          <ul className="mt-3 divide-y divide-rule border-y border-ink">
+            {ROLES.map((r) => (
+              <li key={r.org} className="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                <span className="font-semibold text-ink">{r.role}</span>
+                <span className="text-ink/80">{r.org}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Section>

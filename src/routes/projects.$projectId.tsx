@@ -1,333 +1,346 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
-import {
-  ArrowLeft,
-  Cpu,
-  Calendar,
-  User,
-  Github,
-  Globe,
-  Video,
-  Image as ImageIcon,
-  Compass,
-  CheckCircle2,
-  FileText,
-} from "lucide-react";
-import { PROJECTS } from "@/lib/projectData";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Github, Globe, Play } from "lucide-react";
+import { PROJECTS, type Project } from "@/lib/projectData";
 
 export const Route = createFileRoute("/projects/$projectId")({
   head: (ctx) => {
-    const projectId = ctx.params.projectId;
-    const project = PROJECTS.find((p) => p.id === projectId);
+    const project = PROJECTS.find((p) => p.id === ctx.params.projectId);
     return {
       meta: [
-        { title: project ? `${project.title} — Project Details` : "Project Not Found" },
-        {
-          name: "description",
-          content: project ? project.shortDesc : "Project details page",
-        },
+        { title: project ? `${project.title}, by Dinuka Nirman` : "Project not found" },
+        { name: "description", content: project ? project.shortDesc : "Project details" },
+        ...(project
+          ? [
+              { property: "og:title", content: project.title },
+              { property: "og:description", content: project.shortDesc },
+              { property: "og:image", content: project.images[0] },
+            ]
+          : []),
       ],
     };
   },
-  component: ProjectDetailComponent,
+  component: ProjectPage,
 });
 
-function ProjectDetailComponent() {
-  const { projectId } = useParams({ from: "/projects/$projectId" });
-  const project = PROJECTS.find((p) => p.id === projectId);
-  const [activeImage, setActiveImage] = useState<string>("");
+type Media = { type: "video" | "image"; url: string };
 
-  useEffect(() => {
-    if (project && project.images.length > 0) {
-      setActiveImage(project.images[0]);
-    }
-  }, [project]);
+function ProjectPage() {
+  const { projectId } = Route.useParams();
+  const index = PROJECTS.findIndex((p) => p.id === projectId);
+  const project = PROJECTS[index];
 
   if (!project) {
     return (
-      <main className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 text-center">
-        <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-        <p className="text-muted-foreground mb-8">
-          The project ID you are trying to view does not exist.
+      <main className="flex min-h-screen flex-col items-center justify-center bg-paper px-6 text-center">
+        <h1 className="font-wide text-4xl font-black text-ink">Project not found</h1>
+        <p className="mt-3 max-w-md text-graphite">
+          This project link doesn't match any project on the site. It may have been renamed.
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold transition hover:bg-primary-glow"
+          hash="projects"
+          className="mt-8 inline-flex h-12 items-center rounded-sm bg-ink px-6 font-semibold text-paper"
         >
-          <ArrowLeft className="size-4" /> Go back Home
+          See all projects
         </Link>
       </main>
     );
   }
 
-  const handleClose = () => {
-    try {
-      window.close();
-    } catch {
-      window.location.href = "/";
-    }
-  };
+  const next = PROJECTS[(index + 1) % PROJECTS.length];
 
   return (
-    <main className="min-h-screen bg-background text-foreground font-sans antialiased pb-20 selection:bg-primary selection:text-primary-foreground">
-      {/* Top Banner / Navigation */}
-      <nav className="border-b border-border/40 bg-card/10 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <button
-            onClick={handleClose}
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-white transition group cursor-pointer"
+    <div className="min-h-screen bg-paper text-ink">
+      <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md">
+        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+          <Link
+            to="/"
+            hash="projects"
+            className="-ml-2 inline-flex h-11 items-center gap-2 px-2 text-[15px] font-medium text-ink hover:text-blueprint"
           >
-            <ArrowLeft className="size-4 group-hover:-translate-x-1 transition-transform" />
-            <span>Back to Portfolio</span>
-          </button>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
-            <span>PROJECT</span>
-            <span className="bg-primary/20 text-primary font-bold px-2 py-0.5 rounded-sm">
-              {project.no}
-            </span>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <header className="relative pt-12 pb-8 overflow-hidden bg-linear-to-b from-primary/5 to-transparent border-b border-border/20">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary mb-4">
-            <Compass className="size-3.5" /> {project.domain}
-          </div>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-white leading-tight tracking-tight mb-6 max-w-4xl">
-            {project.title}
-          </h1>
-
-          {/* Quick Meta Info Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-border/40 mt-8">
-            <div className="space-y-1">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">
-                Role
-              </span>
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <User className="size-4 text-primary shrink-0" />
-                <span>{project.role}</span>
-              </div>
-            </div>
-            <div className="space-y-1">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">
-                Timeline
-              </span>
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Calendar className="size-4 text-primary shrink-0" />
-                <span>{project.timeline}</span>
-              </div>
-            </div>
-            {project.client && (
-              <div className="space-y-1">
-                <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">
-                  Client
-                </span>
-                <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Cpu className="size-4 text-primary shrink-0" />
-                  <span>{project.client}</span>
-                </div>
-              </div>
-            )}
-            <div className="space-y-1">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider block font-medium">
-                Links
-              </span>
-              <div className="flex gap-3 text-sm font-semibold text-white">
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-muted-foreground hover:text-primary transition"
-                  >
-                    <Github className="size-4 shrink-0" />
-                    <span>GitHub</span>
-                  </a>
-                )}
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-muted-foreground hover:text-primary transition"
-                  >
-                    <Globe className="size-4 shrink-0" />
-                    <span>Live</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
+            <ArrowLeft className="size-4" />
+            All projects
+          </Link>
+          <Link to="/" className="font-wide text-[15px] font-extrabold text-ink">
+            Dinuka Nirman
+          </Link>
+        </nav>
       </header>
 
-      {/* Main Layout Grid */}
-      <section className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Media & Tech Spec */}
-          <div className="lg:col-span-7 space-y-10">
-            {/* Visual Media Gallery */}
-            <div className="space-y-4">
-              <h2 className="text-lg font-bold font-display uppercase tracking-wider flex items-center gap-2 border-b border-border/20 pb-3">
-                <ImageIcon className="size-4.5 text-primary" /> Visual Gallery
-              </h2>
-              <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border bg-zinc-950">
-                <img
-                  src={activeImage}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-all duration-500"
-                />
-                <div className="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-lg border border-white/5">
-                  <p className="text-xs text-zinc-300 truncate">
-                    {project.title} — Detail Snapshot
-                  </p>
-                </div>
-              </div>
-
-              {/* Thumbnail Selector */}
-              {project.images.length > 1 && (
-                <div className="flex gap-3 overflow-x-auto pb-2">
-                  {project.images.map((img, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setActiveImage(img)}
-                      className={`relative size-18 rounded-lg overflow-hidden border-2 cursor-pointer transition shrink-0 ${
-                        activeImage === img
-                          ? "border-primary scale-95"
-                          : "border-border/60 hover:border-white/40"
-                      }`}
-                    >
-                      <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Video Player */}
-            {project.videoUrl && (
-              <div className="space-y-4 pt-4">
-                <h2 className="text-lg font-bold font-display uppercase tracking-wider flex items-center gap-2 border-b border-border/20 pb-3">
-                  <Video className="size-4.5 text-primary" /> Video Showcase
-                </h2>
-                <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-border bg-black shadow-xl">
-                  <iframe
-                    src={project.videoUrl}
-                    title={`${project.title} Video Presentation`}
-                    className="absolute inset-0 w-full h-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Engineering Specifications (The detailing items) */}
-            <div className="space-y-4 pt-4">
-              <h2 className="text-lg font-bold font-display uppercase tracking-wider flex items-center gap-2 border-b border-border/20 pb-3">
-                <FileText className="size-4.5 text-primary" /> Technical Specifications
-              </h2>
-              <div className="rounded-xl border border-border overflow-hidden bg-card/30 backdrop-blur-xs">
-                <table className="w-full text-left border-collapse text-sm">
-                  <thead>
-                    <tr className="border-b border-border bg-white/[0.02] text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
-                      <th className="px-5 py-3">Parameter</th>
-                      <th className="px-5 py-3">Engineering Spec</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/60">
-                    {Object.entries(project.specifications).map(([key, val]) => (
-                      <tr key={key} className="hover:bg-white/[0.01] transition-colors">
-                        <td className="px-5 py-3.5 font-medium text-white">{key}</td>
-                        <td className="px-5 py-3.5 text-muted-foreground">{val}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+      <main>
+        <section className="drafting-grid pb-10 pt-12 md:pt-16">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <p className="font-narrow text-[15px] text-graphite">
+              Drawing {project.no} <span className="mx-1.5 text-rule">/</span> {project.domain}
+            </p>
+            <h1 className="mt-3 max-w-4xl font-wide text-[clamp(2rem,6vw,3.75rem)] font-black leading-[1.02]">
+              {project.title}
+            </h1>
+            <p className="mt-5 max-w-[40rem] text-lg leading-relaxed text-ink/80 sm:text-xl">
+              {project.shortDesc}
+            </p>
+            <TitleBlock project={project} />
           </div>
+        </section>
 
-          {/* Right Column: Descriptions & Tech Stack */}
-          <div className="lg:col-span-5 space-y-10">
-            {/* Overview / Long Description */}
-            <div className="space-y-4">
-              <h2 className="text-lg font-bold font-display uppercase tracking-wider border-b border-border/20 pb-3">
-                Project Overview
-              </h2>
-              <p className="text-zinc-300 leading-relaxed text-base">{project.longDesc}</p>
-            </div>
+        <section className="">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <Gallery project={project} />
+          </div>
+        </section>
 
-            {/* Key Deliverables & Highlights */}
-            <div className="space-y-4">
-              <h2 className="text-lg font-bold font-display uppercase tracking-wider border-b border-border/20 pb-3">
-                Key Accomplishments
-              </h2>
-              <ul className="space-y-3">
-                {project.points.map((pt, idx) => (
-                  <li key={idx} className="flex gap-3 items-start text-sm text-zinc-400">
-                    <CheckCircle2 className="size-5 text-primary shrink-0 mt-0.5" />
+        <section className="py-16 md:py-20">
+          <div className="mx-auto grid max-w-6xl px-5 sm:px-8 gap-14 lg:grid-cols-12 lg:gap-10">
+            <div className="max-w-[40rem] lg:col-span-7">
+              <h2 className="font-wide text-2xl font-extrabold">Overview</h2>
+              <p className="mt-4 text-lg leading-[1.7] text-ink/85">{project.longDesc}</p>
+
+              <h2 className="mt-14 font-wide text-2xl font-extrabold">What I did</h2>
+              <ul className="mt-5 space-y-4">
+                {project.points.map((pt) => (
+                  <li key={pt} className="flex gap-4 text-[17px] leading-relaxed text-ink/85">
+                    <span
+                      aria-hidden
+                      className="mt-[0.6em] size-2 shrink-0 bg-hazard ring-1 ring-ink"
+                    />
                     <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h2 className="mt-14 font-wide text-2xl font-extrabold">Tools</h2>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {project.techStack.map((t) => (
+                  <li
+                    key={t}
+                    className="rounded-sm border border-ink/70 bg-card px-3 py-1.5 text-[15px]"
+                  >
+                    {t}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Tech Stack Tags */}
-            <div className="space-y-4">
-              <h2 className="text-lg font-bold font-display uppercase tracking-wider border-b border-border/20 pb-3">
-                Technologies Used
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="text-xs font-mono font-semibold bg-primary-soft text-primary border border-primary/20 px-3 py-1.5 rounded-md"
-                  >
-                    {tech}
-                  </span>
-                ))}
+            <aside className="lg:col-span-5">
+              <div className="lg:sticky lg:top-24">
+                <h2 className="font-wide text-2xl font-extrabold">Specifications</h2>
+                <dl className="mt-5 border-t-2 border-ink">
+                  {Object.entries(project.specifications).map(([k, v]) => (
+                    <div
+                      key={k}
+                      className="grid grid-cols-[minmax(7rem,38%)_1fr] gap-4 border-b border-rule py-3 text-[15px]"
+                    >
+                      <dt className="font-narrow text-graphite">{k}</dt>
+                      <dd className="leading-snug">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            </div>
-
-            {/* Sticky Action Box */}
-            <div className="rounded-2xl border border-primary/20 bg-linear-to-b from-primary/10 to-primary/0 p-6 space-y-4">
-              <h3 className="font-semibold text-lg text-white">Interested in this project?</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                You can explore the codebase or contact Dinuka Nirman directly for custom
-                engineering consultations or collaborative ventures.
-              </p>
-              <div className="flex flex-col gap-2 pt-2">
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-black px-4 py-3 text-sm font-bold hover:bg-zinc-200 transition text-center"
-                  >
-                    <Github className="size-4" /> View GitHub Repository
-                  </a>
-                )}
-                <button
-                  onClick={handleClose}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card/60 px-4 py-3 text-sm font-semibold hover:bg-card hover:border-white/20 transition cursor-pointer text-center text-white"
-                >
-                  Return to Main Page
-                </button>
-              </div>
-            </div>
+            </aside>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="max-w-6xl mx-auto px-6 border-t border-border/40 pt-8 mt-12 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Dinuka Nirman. All rights reserved. Specialized Mechatronic
-        Systems Showcase.
+        {PROJECTS.length > 1 && (
+          <section className="border-t border-rule ">
+            <Link
+              to="/projects/$projectId"
+              params={{ projectId: next.id }}
+              className="group mx-auto flex max-w-6xl px-5 sm:px-8 items-center justify-between gap-6 py-10"
+            >
+              <span>
+                <span className="block font-narrow text-[15px] text-graphite">Next project</span>
+                <span className="mt-1 block font-wide text-xl font-extrabold leading-tight decoration-hazard decoration-[3px] underline-offset-[6px] group-hover:underline sm:text-2xl">
+                  {next.title}
+                </span>
+              </span>
+              <ChevronRight className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </section>
+        )}
+      </main>
+
+      <footer className="bg-ink py-12 text-paper ">
+        <div className="mx-auto flex max-w-6xl px-5 sm:px-8 flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-lg text-paper/80">
+            Want to talk about this project, or something like it?
+          </p>
+          <a
+            href={`mailto:Adv.dinuka@gmail.com?subject=${encodeURIComponent(`About: ${project.title}`)}`}
+            className="inline-flex h-14 items-center justify-center rounded-sm bg-hazard px-7 font-semibold text-ink hover:bg-[#ffcd2e]"
+          >
+            Email Dinuka
+          </a>
+        </div>
       </footer>
-    </main>
+    </div>
+  );
+}
+
+function TitleBlock({ project }: { project: Project }) {
+  const cells: { label: string; value: ReactNode }[] = [
+    { label: "My role", value: project.role },
+    { label: "Timeline", value: project.timeline },
+    ...(project.client ? [{ label: "Client", value: project.client }] : []),
+  ];
+  if (project.githubUrl || project.liveUrl) {
+    cells.push({
+      label: "Links",
+      value: (
+        <span className="flex flex-wrap gap-x-4">
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-blueprint underline underline-offset-4"
+            >
+              <Github className="size-4" /> Source code
+            </a>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-blueprint underline underline-offset-4"
+            >
+              <Globe className="size-4" /> Live demo
+            </a>
+          )}
+        </span>
+      ),
+    });
+  }
+
+  return (
+    <dl
+      style={{ "--cols": cells.length } as CSSProperties}
+      className="mt-10 grid grid-cols-1 border border-ink bg-paper sm:grid-cols-2 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
+    >
+      {cells.map((c) => (
+        <div
+          key={c.label}
+          className="border-b border-ink px-4 py-3 last:border-b-0 sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
+        >
+          <dt className="font-narrow text-[13px] text-graphite">{c.label}</dt>
+          <dd className="mt-0.5 font-medium leading-snug">{c.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Gallery({ project }: { project: Project }) {
+  const media: Media[] = [
+    ...(project.videoUrl ? [{ type: "video" as const, url: project.videoUrl }] : []),
+    ...project.images.map((url) => ({ type: "image" as const, url })),
+  ];
+  const [active, setActive] = useState(0);
+
+  useEffect(() => setActive(0), [project.id]);
+
+  const go = (dir: 1 | -1) => setActive((i) => (i + dir + media.length) % media.length);
+  const current = media[active];
+  const isFile = (url: string) => /\.(mp4|webm|mov)(\?|$)/i.test(url);
+
+  return (
+    <div
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") go(1);
+        if (e.key === "ArrowLeft") go(-1);
+      }}
+    >
+      <div className="relative overflow-hidden border border-ink bg-ink">
+        <div className="aspect-video w-full">
+          {current.type === "video" ? (
+            isFile(current.url) ? (
+              <video
+                key={current.url}
+                src={current.url}
+                controls
+                playsInline
+                preload="metadata"
+                poster={project.images[0]}
+                className="size-full object-contain"
+              />
+            ) : (
+              <iframe
+                key={current.url}
+                src={current.url}
+                title={`${project.title} video`}
+                className="size-full border-0"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            )
+          ) : (
+            <img
+              key={current.url}
+              src={current.url}
+              alt={`${project.title}, photo ${active + 1} of ${media.length}`}
+              className="size-full object-contain animate-in fade-in duration-300"
+            />
+          )}
+        </div>
+
+        {media.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous photo"
+              className="absolute left-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-sm bg-paper/90 text-ink shadow hover:bg-paper"
+            >
+              <ChevronLeft className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next photo"
+              className="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-sm bg-paper/90 text-ink shadow hover:bg-paper"
+            >
+              <ChevronRight className="size-5" />
+            </button>
+            <p
+              aria-live="polite"
+              className="absolute bottom-3 right-3 rounded-sm bg-ink/80 px-2.5 py-1 text-[13px] text-paper"
+            >
+              {active + 1} of {media.length}
+            </p>
+          </>
+        )}
+      </div>
+
+      {media.length > 1 && (
+        <ul className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2">
+          {media.map((m, i) => (
+            <li key={m.url + i} className="snap-start">
+              <button
+                type="button"
+                onClick={() => setActive(i)}
+                aria-label={m.type === "video" ? "Show video" : `Show photo ${i + 1}`}
+                aria-current={i === active ? "true" : undefined}
+                className={`relative block h-16 w-24 overflow-hidden border-2 transition-colors sm:h-20 sm:w-28 ${
+                  i === active ? "border-hazard" : "border-transparent opacity-70 hover:opacity-100"
+                }`}
+              >
+                <img
+                  src={m.type === "video" ? project.images[0] : m.url}
+                  alt=""
+                  loading="lazy"
+                  className="size-full object-cover"
+                />
+                {m.type === "video" && (
+                  <span className="absolute inset-0 flex items-center justify-center bg-ink/50">
+                    <Play className="size-5 fill-paper text-paper" />
+                  </span>
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
