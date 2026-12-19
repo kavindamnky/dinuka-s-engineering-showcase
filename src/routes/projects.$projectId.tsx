@@ -1,7 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, Github, Globe, Play } from "lucide-react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Expand,
+  FileText,
+  Github,
+  Globe,
+  X,
+} from "lucide-react";
 import { PROJECTS, type Project } from "@/lib/projectData";
+import { Reveal } from "@/components/portfolio/Reveal";
 
 export const Route = createFileRoute("/projects/$projectId")({
   head: (ctx) => {
@@ -14,7 +26,7 @@ export const Route = createFileRoute("/projects/$projectId")({
           ? [
               { property: "og:title", content: project.title },
               { property: "og:description", content: project.shortDesc },
-              { property: "og:image", content: project.images[0] },
+              { property: "og:image", content: project.cover ?? project.images[0] },
             ]
           : []),
       ],
@@ -23,8 +35,6 @@ export const Route = createFileRoute("/projects/$projectId")({
   component: ProjectPage,
 });
 
-type Media = { type: "video" | "image"; url: string };
-
 function ProjectPage() {
   const { projectId } = Route.useParams();
   const index = PROJECTS.findIndex((p) => p.id === projectId);
@@ -32,15 +42,15 @@ function ProjectPage() {
 
   if (!project) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-paper px-6 text-center">
-        <h1 className="font-wide text-4xl font-black text-ink">Project not found</h1>
-        <p className="mt-3 max-w-md text-graphite">
-          This project link doesn't match any project on the site. It may have been renamed.
+      <main className="flex min-h-screen flex-col items-center justify-center bg-void px-6 text-center">
+        <h1 className="text-4xl font-semibold text-text">Project not found</h1>
+        <p className="mt-3 max-w-md text-dim">
+          This link doesn't match any project on the site. It may have been renamed.
         </p>
         <Link
           to="/"
           hash="projects"
-          className="mt-8 inline-flex h-12 items-center rounded-sm bg-ink px-6 font-semibold text-paper"
+          className="mt-8 inline-flex h-12 items-center rounded-xl bg-signal px-6 font-semibold text-[#14100a]"
         >
           See all projects
         </Link>
@@ -49,125 +59,178 @@ function ProjectPage() {
   }
 
   const next = PROJECTS[(index + 1) % PROJECTS.length];
+  const isFile = (url: string) => /\.(mp4|webm|mov)(\?|$)/i.test(url);
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
-      <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md">
-        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <div className="min-h-screen bg-void text-text">
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+        <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border border-line bg-panel/75 px-2 pr-4 backdrop-blur-xl">
           <Link
             to="/"
             hash="projects"
-            className="-ml-2 inline-flex h-11 items-center gap-2 px-2 text-[15px] font-medium text-ink hover:text-blueprint"
+            className="inline-flex h-10 items-center gap-2 rounded-xl px-3 text-[15px] font-medium text-text hover:bg-white/[0.06]"
           >
-            <ArrowLeft className="size-4" />
-            All projects
+            <ArrowLeft className="size-4" /> All projects
           </Link>
-          <Link to="/" className="font-wide text-[15px] font-extrabold text-ink">
+          <Link to="/" className="font-semibold tracking-tight text-text">
             Dinuka Nirman
           </Link>
         </nav>
       </header>
 
       <main>
-        <section className="drafting-grid pb-10 pt-12 md:pt-16">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <p className="font-narrow text-[15px] text-graphite">
-              Drawing {project.no} <span className="mx-1.5 text-rule">/</span> {project.domain}
+        {/* Title */}
+        <section className="relative overflow-hidden pb-10 pt-32 md:pt-40">
+          <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[800px] -translate-x-1/2 rounded-full bg-signal/10 blur-[120px]"
+          />
+          <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-dim">
+              <span className="font-mono text-signal">{project.no}</span>
+              <span>{project.domain}</span>
+              <span aria-hidden className="text-line">
+                /
+              </span>
+              <span>{project.context}</span>
             </p>
-            <h1 className="mt-3 max-w-4xl font-wide text-[clamp(2rem,6vw,3.75rem)] font-black leading-[1.02]">
+            <h1 className="mt-4 max-w-4xl text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.02]">
               {project.title}
             </h1>
-            <p className="mt-5 max-w-[40rem] text-lg leading-relaxed text-ink/80 sm:text-xl">
+            <p className="mt-5 max-w-[42rem] text-lg leading-relaxed text-dim sm:text-xl">
               {project.shortDesc}
             </p>
-            <TitleBlock project={project} />
+            <FactStrip project={project} />
           </div>
         </section>
 
-        <section className="">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <Gallery project={project} />
-          </div>
+        {/* Main media */}
+        <section className="mx-auto max-w-6xl px-5 sm:px-8">
+          {project.videoUrl ? (
+            <div className="overflow-hidden rounded-2xl panel-edge p-1.5">
+              {isFile(project.videoUrl) ? (
+                <video
+                  src={project.videoUrl}
+                  poster={project.cover}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="aspect-video w-full rounded-xl bg-black"
+                />
+              ) : (
+                <iframe
+                  src={project.videoUrl}
+                  title={`${project.title} video`}
+                  className="aspect-video w-full rounded-xl border-0"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              )}
+            </div>
+          ) : null}
+          <Gallery project={project} />
         </section>
 
-        <section className="py-16 md:py-20">
-          <div className="mx-auto grid max-w-6xl px-5 sm:px-8 gap-14 lg:grid-cols-12 lg:gap-10">
-            <div className="max-w-[40rem] lg:col-span-7">
-              <h2 className="font-wide text-2xl font-extrabold">Overview</h2>
-              <p className="mt-4 text-lg leading-[1.7] text-ink/85">{project.longDesc}</p>
+        {/* Write-up and specs */}
+        <section className="py-20 md:py-28">
+          <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <h2 className="text-3xl font-semibold">Overview</h2>
+                <p className="mt-5 max-w-[42rem] text-lg leading-[1.75] text-dim">
+                  {project.longDesc}
+                </p>
+              </Reveal>
 
-              <h2 className="mt-14 font-wide text-2xl font-extrabold">What I did</h2>
-              <ul className="mt-5 space-y-4">
-                {project.points.map((pt) => (
-                  <li key={pt} className="flex gap-4 text-[17px] leading-relaxed text-ink/85">
-                    <span
-                      aria-hidden
-                      className="mt-[0.6em] size-2 shrink-0 bg-hazard ring-1 ring-ink"
-                    />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              <Reveal className="mt-16">
+                <h2 className="text-3xl font-semibold">What I did</h2>
+                <ul className="mt-6 space-y-3">
+                  {project.points.map((pt) => (
+                    <li
+                      key={pt}
+                      className="flex gap-4 rounded-xl border border-line bg-panel/60 p-4 text-[16px] leading-relaxed text-text/85"
+                    >
+                      <span
+                        aria-hidden
+                        className="mt-2 size-2 shrink-0 rounded-full bg-signal shadow-[0_0_12px_rgba(255,178,36,0.8)]"
+                      />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
 
-              <h2 className="mt-14 font-wide text-2xl font-extrabold">Tools</h2>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {project.techStack.map((t) => (
-                  <li
-                    key={t}
-                    className="rounded-sm border border-ink/70 bg-card px-3 py-1.5 text-[15px]"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              <Reveal className="mt-16">
+                <h2 className="text-3xl font-semibold">Tools</h2>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {project.techStack.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 text-[15px] text-text/90"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="lg:sticky lg:top-24">
-                <h2 className="font-wide text-2xl font-extrabold">Specifications</h2>
-                <dl className="mt-5 border-t-2 border-ink">
-                  {Object.entries(project.specifications).map(([k, v]) => (
-                    <div
-                      key={k}
-                      className="grid grid-cols-[minmax(7rem,38%)_1fr] gap-4 border-b border-rule py-3 text-[15px]"
-                    >
-                      <dt className="font-narrow text-graphite">{k}</dt>
-                      <dd className="leading-snug">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
+              <div className="space-y-6 lg:sticky lg:top-28">
+                {project.report && <ReportCard report={project.report} />}
+                <div className="rounded-2xl panel-edge p-6">
+                  <h2 className="text-xl font-semibold">Specifications</h2>
+                  <dl className="mt-4 divide-y divide-line">
+                    {Object.entries(project.specifications).map(([k, v]) => (
+                      <div key={k} className="grid grid-cols-[minmax(7rem,38%)_1fr] gap-4 py-3">
+                        <dt className="text-[14px] text-dim">{k}</dt>
+                        <dd className="font-mono text-[13.5px] leading-relaxed text-text/90">
+                          {v}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </div>
             </aside>
           </div>
         </section>
 
-        {PROJECTS.length > 1 && (
-          <section className="border-t border-rule ">
-            <Link
-              to="/projects/$projectId"
-              params={{ projectId: next.id }}
-              className="group mx-auto flex max-w-6xl px-5 sm:px-8 items-center justify-between gap-6 py-10"
-            >
-              <span>
-                <span className="block font-narrow text-[15px] text-graphite">Next project</span>
-                <span className="mt-1 block font-wide text-xl font-extrabold leading-tight decoration-hazard decoration-[3px] underline-offset-[6px] group-hover:underline sm:text-2xl">
-                  {next.title}
-                </span>
+        {/* Next project */}
+        <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+          <Link
+            to="/projects/$projectId"
+            params={{ projectId: next.id }}
+            className="group grid overflow-hidden rounded-2xl panel-edge sm:grid-cols-[1fr_280px]"
+          >
+            <div className="flex items-center justify-between gap-6 p-6 sm:p-8">
+              <div>
+                <p className="text-[14px] text-dim">Next project</p>
+                <p className="mt-1 text-2xl font-semibold leading-tight">{next.title}</p>
+              </div>
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-signal text-[#14100a] transition-transform group-hover:rotate-45">
+                <ArrowUpRight className="size-5" />
               </span>
-              <ChevronRight className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </section>
-        )}
+            </div>
+            <img
+              src={next.cover ?? next.images[0]}
+              alt=""
+              loading="lazy"
+              className="hidden h-full w-full object-cover opacity-80 transition group-hover:opacity-100 sm:block"
+            />
+          </Link>
+        </section>
       </main>
 
-      <footer className="bg-ink py-12 text-paper ">
-        <div className="mx-auto flex max-w-6xl px-5 sm:px-8 flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-md text-lg text-paper/80">
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="text-lg text-text/85">
             Want to talk about this project, or something like it?
           </p>
           <a
             href={`mailto:Adv.dinuka@gmail.com?subject=${encodeURIComponent(`About: ${project.title}`)}`}
-            className="inline-flex h-14 items-center justify-center rounded-sm bg-hazard px-7 font-semibold text-ink hover:bg-[#ffcd2e]"
+            className="inline-flex h-12 items-center justify-center rounded-xl bg-signal px-6 font-semibold text-[#14100a] transition hover:brightness-110"
           >
             Email Dinuka
           </a>
@@ -177,23 +240,41 @@ function ProjectPage() {
   );
 }
 
-function TitleBlock({ project }: { project: Project }) {
-  const cells: { label: string; value: ReactNode }[] = [
+function FactStrip({ project }: { project: Project }) {
+  const facts = [
     { label: "My role", value: project.role },
-    { label: "Timeline", value: project.timeline },
+    { label: "When", value: project.timeline },
     ...(project.client ? [{ label: "Client", value: project.client }] : []),
   ];
-  if (project.githubUrl || project.liveUrl) {
-    cells.push({
-      label: "Links",
-      value: (
-        <span className="flex flex-wrap gap-x-4">
+  return (
+    <div className="mt-10 flex flex-col gap-3 lg:flex-row lg:items-stretch">
+      <dl
+        style={{ "--n": facts.length } as CSSProperties}
+        className="grid flex-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-[repeat(var(--n),minmax(0,1fr))]"
+      >
+        {facts.map((f) => (
+          <div key={f.label} className="bg-panel/90 px-5 py-4">
+            <dt className="text-[13px] text-dim">{f.label}</dt>
+            <dd className="mt-1 font-medium leading-snug">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {(project.githubUrl || project.liveUrl || project.report) && (
+        <div className="flex flex-wrap gap-2 lg:flex-col lg:justify-center">
+          {project.report && (
+            <a
+              href="#report"
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-signal px-4 text-[15px] font-semibold text-[#14100a]"
+            >
+              <FileText className="size-4" /> Read the report
+            </a>
+          )}
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-blueprint underline underline-offset-4"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-line px-4 text-[15px] text-text hover:border-white/25"
             >
               <Github className="size-4" /> Source code
             </a>
@@ -203,144 +284,170 @@ function TitleBlock({ project }: { project: Project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-blueprint underline underline-offset-4"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-line px-4 text-[15px] text-text hover:border-white/25"
             >
               <Globe className="size-4" /> Live demo
             </a>
           )}
-        </span>
-      ),
-    });
-  }
-
-  return (
-    <dl
-      style={{ "--cols": cells.length } as CSSProperties}
-      className="mt-10 grid grid-cols-1 border border-ink bg-paper sm:grid-cols-2 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
-    >
-      {cells.map((c) => (
-        <div
-          key={c.label}
-          className="border-b border-ink px-4 py-3 last:border-b-0 sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
-        >
-          <dt className="font-narrow text-[13px] text-graphite">{c.label}</dt>
-          <dd className="mt-0.5 font-medium leading-snug">{c.value}</dd>
         </div>
-      ))}
-    </dl>
+      )}
+    </div>
+  );
+}
+
+function ReportCard({ report }: { report: NonNullable<Project["report"]> }) {
+  return (
+    <div id="report" className="scroll-mt-28 overflow-hidden rounded-2xl panel-edge">
+      <div className="flex gap-5 p-6">
+        {report.cover && (
+          <a
+            href={report.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-24 shrink-0 overflow-hidden rounded-md bg-white shadow-[0_10px_30px_-8px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition hover:-rotate-2"
+          >
+            <img src={report.cover} alt="Report title page" className="w-full" />
+          </a>
+        )}
+        <div className="min-w-0">
+          <p className="text-[13px] text-signal">Project report</p>
+          <h2 className="mt-1 text-lg font-semibold leading-snug">{report.title}</h2>
+          <p className="mt-1 text-[14px] text-dim">
+            PDF{report.pages ? `, ${report.pages} pages` : ""}
+            {report.size ? `, ${report.size}` : ""}
+          </p>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 border-t border-line">
+        <a
+          href={report.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-12 items-center justify-center gap-2 border-r border-line text-[15px] font-medium text-text hover:bg-white/[0.04]"
+        >
+          <FileText className="size-4" /> Read
+        </a>
+        <a
+          href={report.url}
+          download
+          className="inline-flex h-12 items-center justify-center gap-2 text-[15px] font-medium text-text hover:bg-white/[0.04]"
+        >
+          <Download className="size-4" /> Download
+        </a>
+      </div>
+    </div>
   );
 }
 
 function Gallery({ project }: { project: Project }) {
-  const media: Media[] = [
-    ...(project.videoUrl ? [{ type: "video" as const, url: project.videoUrl }] : []),
-    ...project.images.map((url) => ({ type: "image" as const, url })),
-  ];
-  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
+  const images = project.images;
+  const go = useCallback(
+    (dir: 1 | -1) => setOpen((i) => (i === null ? i : (i + dir + images.length) % images.length)),
+    [images.length],
+  );
 
-  useEffect(() => setActive(0), [project.id]);
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, go]);
 
-  const go = (dir: 1 | -1) => setActive((i) => (i + dir + media.length) % media.length);
-  const current = media[active];
-  const isFile = (url: string) => /\.(mp4|webm|mov)(\?|$)/i.test(url);
+  if (images.length === 0) return null;
 
   return (
-    <div
-      onKeyDown={(e) => {
-        if (e.key === "ArrowRight") go(1);
-        if (e.key === "ArrowLeft") go(-1);
-      }}
-    >
-      <div className="relative overflow-hidden border border-ink bg-ink">
-        <div className="aspect-video w-full">
-          {current.type === "video" ? (
-            isFile(current.url) ? (
-              <video
-                key={current.url}
-                src={current.url}
-                controls
-                playsInline
-                preload="metadata"
-                poster={project.images[0]}
-                className="size-full object-contain"
-              />
-            ) : (
-              <iframe
-                key={current.url}
-                src={current.url}
-                title={`${project.title} video`}
-                className="size-full border-0"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            )
-          ) : (
-            <img
-              key={current.url}
-              src={current.url}
-              alt={`${project.title}, photo ${active + 1} of ${media.length}`}
-              className="size-full object-contain animate-in fade-in duration-300"
-            />
-          )}
-        </div>
-
-        {media.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Previous photo"
-              className="absolute left-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-sm bg-paper/90 text-ink shadow hover:bg-paper"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Next photo"
-              className="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-sm bg-paper/90 text-ink shadow hover:bg-paper"
-            >
-              <ChevronRight className="size-5" />
-            </button>
-            <p
-              aria-live="polite"
-              className="absolute bottom-3 right-3 rounded-sm bg-ink/80 px-2.5 py-1 text-[13px] text-paper"
-            >
-              {active + 1} of {media.length}
-            </p>
-          </>
-        )}
+    <>
+      <div className="mt-6 flex items-end justify-between">
+        <h2 className="text-xl font-semibold">Photos and drawings</h2>
+        <p className="text-[14px] text-dim">{images.length} images, tap to enlarge</p>
       </div>
+      <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {images.map((src, i) => (
+          <li key={src} className={i === 0 && !project.videoUrl ? "col-span-2 row-span-2" : ""}>
+            <button
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-label={`Enlarge image ${i + 1} of ${images.length}`}
+              className="group relative block size-full overflow-hidden rounded-xl border border-line bg-panel"
+            >
+              <img
+                src={src}
+                alt=""
+                loading="lazy"
+                className="aspect-square size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-lg bg-black/60 opacity-0 backdrop-blur transition group-hover:opacity-100">
+                <Expand className="size-4" />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
-      {media.length > 1 && (
-        <ul className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2">
-          {media.map((m, i) => (
-            <li key={m.url + i} className="snap-start">
+      {open !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title}, image ${open + 1} of ${images.length}`}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setOpen(null)}
+        >
+          <img
+            key={images[open]}
+            src={images[open]}
+            alt={`${project.title}, image ${open + 1} of ${images.length}`}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[85vh] max-w-full rounded-lg object-contain animate-in zoom-in-95 duration-200"
+          />
+          <button
+            type="button"
+            onClick={() => setOpen(null)}
+            aria-label="Close"
+            className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+          >
+            <X className="size-5" />
+          </button>
+          {images.length > 1 && (
+            <>
               <button
                 type="button"
-                onClick={() => setActive(i)}
-                aria-label={m.type === "video" ? "Show video" : `Show photo ${i + 1}`}
-                aria-current={i === active ? "true" : undefined}
-                className={`relative block h-16 w-24 overflow-hidden border-2 transition-colors sm:h-20 sm:w-28 ${
-                  i === active ? "border-hazard" : "border-transparent opacity-70 hover:opacity-100"
-                }`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  go(-1);
+                }}
+                aria-label="Previous image"
+                className="absolute left-3 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
               >
-                <img
-                  src={m.type === "video" ? project.images[0] : m.url}
-                  alt=""
-                  loading="lazy"
-                  className="size-full object-cover"
-                />
-                {m.type === "video" && (
-                  <span className="absolute inset-0 flex items-center justify-center bg-ink/50">
-                    <Play className="size-5 fill-paper text-paper" />
-                  </span>
-                )}
+                <ChevronLeft className="size-6" />
               </button>
-            </li>
-          ))}
-        </ul>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  go(1);
+                }}
+                aria-label="Next image"
+                className="absolute right-3 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+              >
+                <ChevronRight className="size-6" />
+              </button>
+              <p className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-[14px] text-white">
+                {open + 1} of {images.length}
+              </p>
+            </>
+          )}
+        </div>
       )}
-    </div>
+    </>
   );
 }

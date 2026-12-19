@@ -1,111 +1,168 @@
-const PORTRAIT_URL = "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/Unt2.png";
+import { Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, FileText, Play } from "lucide-react";
+import { PROJECTS } from "@/lib/projectData";
+import { ALL_SKILLS } from "@/lib/skills";
+import { SkillLogo } from "./SkillLogo";
 
-const TITLE_BLOCK = [
-  { label: "Discipline", value: "Mechatronics engineering" },
-  { label: "Studying at", value: "SLIIT, Sri Lanka" },
-  { label: "Works with", value: "ROS 2, embedded C++, SolidWorks" },
-  { label: "Status", value: "Open to new opportunities" },
+const STATS = [
+  { value: "4", label: "robots and systems built" },
+  { value: "2", label: "engineering internships" },
+  { value: "1", label: "system running in a factory" },
+  { value: "3+", label: "years of freelance 3D work" },
 ];
 
 export function Hero() {
+  const featured = PROJECTS[0];
+
   return (
-    <section id="top" className="relative overflow-hidden drafting-grid">
-      {/* Fade the grid out towards the bottom so the next section starts clean */}
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-32">
+      {/* Background: grid, LiDAR sweep and a warm glow */}
+      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-paper"
+        className="lidar-sweep pointer-events-none absolute left-1/2 top-[38%] size-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:left-[70%]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-signal/10 blur-[120px]"
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-8 pt-28 sm:px-8 md:pt-36 lg:grid-cols-12 lg:gap-10 lg:pb-12">
-        <div className="lg:col-span-7 lg:pt-6">
-          <p className="text-[15px] text-graphite sm:text-base">
-            Mechatronics engineer and 3D artist
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-6">
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel/70 py-1.5 pl-3 pr-4 text-[14px] text-dim backdrop-blur">
+            <span className="pulse-dot relative size-2 rounded-full bg-emerald-400" />
+            Open to internships and engineering roles
           </p>
 
-          <h1 className="mt-4 font-wide text-[clamp(3rem,11vw,6.25rem)] font-black leading-[0.9] text-ink">
-            <span className="inline-block">
-              Dinuka
-              <br />
-              Nirman
-              {/* Dimension line measuring the name, drawn in once on load */}
-              <span aria-hidden className="mt-5 flex items-center gap-0 text-ink">
-                <span className="h-4 w-px bg-ink" />
-                <span className="dim-line relative h-px flex-1 bg-ink">
-                  <span className="absolute -left-px -top-[3px] border-y-[3.5px] border-r-[8px] border-y-transparent border-r-ink" />
-                  <span className="absolute -right-px -top-[3px] border-y-[3.5px] border-l-[8px] border-y-transparent border-l-ink" />
-                </span>
-                <span className="h-4 w-px bg-ink" />
-              </span>
-            </span>
+          <h1 className="mt-6 text-[clamp(3rem,8.5vw,5.75rem)] font-semibold leading-[0.95] text-text">
+            Dinuka Nirman
           </h1>
-          <p
-            aria-hidden
-            className="dim-label -mt-1 font-narrow text-[13px] font-medium text-graphite"
-          >
-            Robotics, embedded systems and machine design
+          <p className="mt-4 text-[clamp(1.25rem,2.6vw,1.75rem)] font-medium leading-snug text-text/90">
+            Mechatronics engineer building robots that work outside the lab.
+          </p>
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-dim">
+            I'm a mechatronics undergraduate at SLIIT. I design autonomous robots, industrial safety
+            systems and port-equipment automation, from the SolidWorks model to the ROS 2 stack and
+            the soldered board.
           </p>
 
-          <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink/85 sm:text-xl">
-            I design and build autonomous robots, industrial sensor systems and the mechanical parts
-            that hold them together, from the first CAD sketch to the soldered board.
-          </p>
-
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href="#projects"
-              className="inline-flex h-14 items-center justify-center rounded-sm bg-hazard px-7 text-base font-semibold text-ink shadow-[inset_0_-3px_0_rgba(23,32,46,0.25)] transition-colors hover:bg-[#ffcd2e]"
+              className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-signal px-6 text-base font-semibold text-[#14100a] shadow-[0_8px_30px_-6px_rgba(255,178,36,0.55)] transition hover:brightness-110"
             >
-              See my projects
+              See my projects <ArrowDown className="size-4" />
             </a>
             <a
               href="#contact"
-              className="inline-flex h-14 items-center justify-center rounded-sm border border-ink px-7 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+              className="inline-flex h-13 items-center justify-center rounded-xl border border-line bg-white/[0.03] px-6 text-base font-semibold text-text transition hover:border-white/25 hover:bg-white/[0.06]"
             >
               Get in touch
             </a>
           </div>
         </div>
 
-        {/* Portrait framed like a drawing viewport, with a title block underneath */}
-        <figure className="lg:col-span-5">
-          <div className="relative border border-ink bg-paper-deep p-2">
-            <CornerMarks />
-            <img
-              src={PORTRAIT_URL}
-              alt="Dinuka Nirman"
-              width={1280}
-              height={720}
-              fetchPriority="high"
-              className="aspect-[4/3] w-full object-cover object-[78%_50%] sm:aspect-[5/4] lg:aspect-[4/5]"
-            />
-          </div>
-          <dl className="grid grid-cols-2 border-x border-b border-ink text-[14px]">
-            {TITLE_BLOCK.map((row, i) => (
-              <div
-                key={row.label}
-                className={`px-3 py-2.5 ${i % 2 === 0 ? "border-r border-ink" : ""} ${
-                  i < 2 ? "border-b border-ink" : ""
-                }`}
-              >
-                <dt className="font-narrow text-[12px] text-graphite">{row.label}</dt>
-                <dd className="mt-0.5 font-medium leading-snug text-ink">{row.value}</dd>
+        {/* Featured project: the campus robot, playing */}
+        <div className="lg:col-span-6">
+          <Link
+            to="/projects/$projectId"
+            params={{ projectId: featured.id }}
+            className="group relative block overflow-hidden rounded-2xl panel-edge p-1.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
+          >
+            <div className="relative overflow-hidden rounded-xl">
+              {featured.loopUrl ? (
+                <video
+                  src={featured.loopUrl}
+                  poster={featured.cover}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={`${featured.title}, demo clip`}
+                  className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              ) : (
+                <img
+                  src={featured.cover ?? featured.images[0]}
+                  alt=""
+                  className="aspect-video w-full object-cover"
+                />
+              )}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+              <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[12px] text-text backdrop-blur">
+                <span className="size-1.5 rounded-full bg-red-500" /> Demo
+              </span>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+                <div>
+                  <p className="text-[13px] text-text/70">Featured project</p>
+                  <p className="mt-0.5 text-lg font-semibold leading-tight text-text sm:text-xl">
+                    {featured.title}
+                  </p>
+                </div>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-signal text-[#14100a] transition-transform group-hover:rotate-45">
+                  <ArrowUpRight className="size-5" />
+                </span>
               </div>
+            </div>
+          </Link>
+          <div className="mt-3 flex flex-wrap gap-2 text-[14px] text-dim">
+            {featured.videoUrl && (
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1">
+                <Play className="size-3.5" /> Full video
+              </span>
+            )}
+            {featured.report && (
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1">
+                <FileText className="size-3.5" /> {featured.report.pages}-page report
+              </span>
+            )}
+            {featured.techStack.slice(0, 3).map((t) => (
+              <span key={t} className="rounded-lg border border-line px-2.5 py-1">
+                {t}
+              </span>
             ))}
-          </dl>
-        </figure>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="relative mx-auto mt-16 max-w-6xl px-5 sm:px-8">
+        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-panel/60 backdrop-blur md:grid-cols-4">
+          {STATS.map((s, i) => (
+            <div
+              key={s.label}
+              className={`p-5 sm:p-6 ${i % 2 === 0 ? "border-r border-line" : ""} ${
+                i < 2 ? "border-b border-line md:border-b-0" : ""
+              } ${i === 1 ? "md:border-r" : ""}`}
+            >
+              <dt className="sr-only">{s.label}</dt>
+              <dd>
+                <span className="block text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+                  {s.value}
+                </span>
+                <span className="mt-1 block text-[15px] leading-snug text-dim">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* Tool logos, scrolling */}
+      <div className="marquee-wrap relative mt-14 overflow-hidden border-y border-line bg-panel/40 py-5 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <ul className="marquee flex w-max items-center gap-10" aria-label="Tools I use">
+          {[...ALL_SKILLS, ...ALL_SKILLS].map((s, i) => (
+            <li
+              key={`${s.name}-${i}`}
+              aria-hidden={i >= ALL_SKILLS.length}
+              className="flex items-center gap-2.5 whitespace-nowrap text-[15px] text-dim"
+            >
+              <SkillLogo skill={s} size={24} />
+              {s.name}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
-  );
-}
-
-function CornerMarks() {
-  const base = "pointer-events-none absolute size-4 border-ink";
-  return (
-    <>
-      <span aria-hidden className={`${base} -left-2 -top-2 border-l-2 border-t-2`} />
-      <span aria-hidden className={`${base} -right-2 -top-2 border-r-2 border-t-2`} />
-      <span aria-hidden className={`${base} -bottom-2 -left-2 border-b-2 border-l-2`} />
-      <span aria-hidden className={`${base} -bottom-2 -right-2 border-b-2 border-r-2`} />
-    </>
   );
 }

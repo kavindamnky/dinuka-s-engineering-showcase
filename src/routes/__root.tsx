@@ -17,7 +17,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-wide text-7xl font-black text-foreground">404</h1>
+        <h1 className="text-7xl font-semibold tracking-tight text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Portfolio of Dinuka Nirman: autonomous robots, industrial sensor systems and machine design.",
       },
       { name: "author", content: "Dinuka Nirman" },
-      { name: "theme-color", content: "#f2f3ef" },
+      { name: "theme-color", content: "#06080c" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/Unt2.png" },
       { name: "twitter:card", content: "summary_large_image" },

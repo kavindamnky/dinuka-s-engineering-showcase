@@ -8,7 +8,7 @@ interface ScrollContextType {
 
 const ScrollContext = createContext<ScrollContextType | undefined>(undefined);
 
-const SECTIONS = ["top", "projects", "about", "skills", "education", "contact"];
+const SECTIONS = ["top", "projects", "experience", "about", "skills", "education", "contact"];
 
 export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeSection, setActiveSection] = useState("top");

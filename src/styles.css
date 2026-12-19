@@ -1,4 +1,5 @@
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 
@@ -7,19 +8,20 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system: "drafting sheet"
- * Paper, ink and graphite carry the page. Hazard yellow (the colour of the
- * cranes and machines this work is about) is the single accent, used for
- * primary actions and highlights only. Blueprint blue is for links and focus.
+ * Design system: "control room"
+ * A deep blue-black workspace, like a robot's operator screen. Signal amber
+ * (warning lights, crane beacons) is the one accent for actions and highlights.
+ * Scan cyan appears only in the LiDAR sweep and live-data details.
  *
- * The shadcn variable names are kept so the ui/ components still work.
+ * shadcn variable names are kept so the ui/ components still work.
  */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -41,48 +43,50 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
 
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-ink: var(--ink);
-  --color-graphite: var(--graphite);
-  --color-rule: var(--rule);
-  --color-hazard: var(--hazard);
-  --color-blueprint: var(--blueprint);
+  --color-void: var(--void);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-dim: var(--dim);
+  --color-signal: var(--signal);
+  --color-scan: var(--scan);
 
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
-  --font-display: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 4px;
+  --radius: 14px;
 
-  --paper: #f2f3ef;
-  --paper-deep: #e6e8e2;
-  --ink: #17202e;
-  --graphite: #5a6372;
-  --rule: #c8ccc4;
-  --hazard: #f3bf16;
-  --blueprint: #2c5ba6;
+  --void: #06080c;
+  --panel: #0d1118;
+  --panel-2: #141a23;
+  --line: #222a36;
+  --text: #e9eef4;
+  --dim: #8b96a6;
+  --signal: #ffb224;
+  --scan: #4cc9f0;
 
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: #f8f9f6;
-  --card-foreground: var(--ink);
-  --popover: #f8f9f6;
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--paper-deep);
-  --secondary-foreground: var(--ink);
-  --muted: var(--paper-deep);
-  --muted-foreground: var(--graphite);
-  --accent: var(--hazard);
-  --accent-foreground: var(--ink);
-  --destructive: #b3261e;
+  --background: var(--void);
+  --foreground: var(--text);
+  --card: var(--panel);
+  --card-foreground: var(--text);
+  --popover: var(--panel);
+  --popover-foreground: var(--text);
+  --primary: var(--signal);
+  --primary-foreground: #14100a;
+  --secondary: var(--panel-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--panel-2);
+  --muted-foreground: var(--dim);
+  --accent: var(--panel-2);
+  --accent-foreground: var(--text);
+  --destructive: #f05252;
   --destructive-foreground: #ffffff;
-  --border: var(--rule);
-  --input: var(--rule);
-  --ring: var(--blueprint);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--signal);
 }
 
 @layer base {
@@ -92,84 +96,116 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    overflow-x: clip;
+    background-color: var(--void);
+    color: var(--text);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.6;
-    font-variation-settings: "wdth" 100;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
   ::selection {
-    background: var(--hazard);
-    color: var(--ink);
+    background: var(--signal);
+    color: #14100a;
   }
 
   :focus-visible {
-    outline: 2px solid var(--blueprint);
+    outline: 2px solid var(--signal);
     outline-offset: 3px;
-  }
-
-  img {
-    max-width: 100%;
+    border-radius: 6px;
   }
 }
 
-/* Expanded, heavy cut of Archivo for headings and the name. */
-@utility font-wide {
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125;
-  letter-spacing: -0.015em;
-}
-
-/* Condensed cut, used for small technical labels in the title block. */
-@utility font-narrow {
-  font-stretch: 75%;
-  font-variation-settings: "wdth" 75;
-}
-
-/* Faint drafting grid behind the hero. */
-@utility drafting-grid {
+/* Faint engineering grid that fades out from the top of the page. */
+@utility bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
 }
 
-/* Hazard stripe, used once per page as a marker, never as a background. */
-@utility hazard-stripe {
-  background-image: repeating-linear-gradient(-45deg, var(--hazard) 0 8px, var(--ink) 8px 16px);
+/* Panel surface: brighter at the top edge, like lit metal. */
+@utility panel-edge {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 0 0 1px var(--line);
 }
 
-/* Dimension line: drawn in once on load, the only ambient motion on the page. */
-.dim-line {
-  transform-origin: left center;
-  animation: dim-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both;
+/* LiDAR sweep: a slow rotating cone of light behind the hero. */
+.lidar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgb(76 201 240 / 0.16) 18deg,
+    transparent 60deg,
+    transparent 360deg
+  );
+  animation: sweep 9s linear infinite;
+  mask-image: radial-gradient(circle, #000 0%, #000 45%, transparent 70%);
 }
-.dim-label {
-  animation: dim-label 400ms ease-out 1000ms both;
-}
-@keyframes dim-draw {
-  from {
-    transform: scaleX(0);
-  }
+@keyframes sweep {
   to {
-    transform: scaleX(1);
+    transform: rotate(360deg);
   }
 }
-@keyframes dim-label {
-  from {
+
+/* Logo strip that scrolls endlessly. Content is rendered twice. */
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Scroll reveal, applied by the Reveal component. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Status light that pulses, used for the "open to work" chip. */
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
     opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }
 
@@ -177,11 +213,19 @@
   html {
     scroll-behavior: auto;
   }
+  .lidar-sweep,
+  .marquee,
+  .pulse-dot::after {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }

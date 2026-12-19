@@ -1,4 +1,5 @@
 import { Section } from "./Section";
+import { Reveal } from "./Reveal";
 
 const ROLES = [
   { role: "Vice President", org: "SLIIT Faculty of Engineering Media Club" },
@@ -27,11 +28,11 @@ const MEMBERSHIPS = [
 
 export function Education() {
   return (
-    <Section id="education" title="Education and leadership" className="bg-card">
-      <div className="grid gap-12 md:grid-cols-12 md:gap-10">
-        <div className="md:col-span-5">
-          <div className="flex items-start gap-4">
-            <div className="flex size-16 shrink-0 items-center justify-center border border-rule bg-white p-1.5">
+    <Section id="education" index="05" title="Education and leadership">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <Reveal className="rounded-2xl panel-edge p-6 sm:p-8 lg:col-span-7">
+          <div className="flex items-start gap-5">
+            <div className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-white p-2">
               <img
                 src="https://r2.fivemanage.com/sKmCaper4V0L7Y1FjfMDf/images.png"
                 alt="SLIIT"
@@ -40,43 +41,50 @@ export function Education() {
               />
             </div>
             <div>
-              <p className="font-narrow text-[14px] text-graphite">May 2023 to present</p>
-              <h3 className="mt-1 font-wide text-xl font-bold leading-snug text-ink">
+              <p className="text-[14px] text-dim">May 2023 to present</p>
+              <h3 className="mt-1 text-2xl font-semibold leading-tight text-text">
                 BSc Engineering (Hons), Mechanical Engineering
               </h3>
-              <p className="mt-1 text-[16px] text-ink/80">
+              <p className="mt-1.5 text-[16px] text-dim">
                 Mechatronics specialisation, Sri Lanka Institute of Information Technology
               </p>
             </div>
           </div>
+          <div className="mt-8 border-t border-line pt-6">
+            <h4 className="text-[14px] text-dim">Professional memberships</h4>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {MEMBERSHIPS.map((m) => (
+                <li
+                  key={m.name}
+                  className="flex items-center gap-3 rounded-xl border border-line bg-void/60 py-2 pl-2 pr-4"
+                >
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-white p-1">
+                    <img src={m.logo} alt="" loading="lazy" className="size-full object-contain" />
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-[15px] font-semibold text-text">{m.name}</span>
+                    <span className="block text-[13px] text-dim">{m.full}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
 
-          <h3 className="mt-12 font-narrow text-[15px] text-graphite">Professional memberships</h3>
-          <ul className="mt-3 space-y-3">
-            {MEMBERSHIPS.map((m) => (
-              <li key={m.name} className="flex items-center gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center border border-rule bg-white p-1">
-                  <img src={m.logo} alt="" loading="lazy" className="size-full object-contain" />
-                </span>
-                <span className="text-[16px] leading-snug text-ink">
-                  <span className="font-semibold">{m.name}</span>{" "}
-                  <span className="text-graphite">{m.full}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="md:col-span-7">
-          <h3 className="font-narrow text-[15px] text-graphite">Leadership roles</h3>
-          <ul className="mt-3 divide-y divide-rule border-y border-ink">
+        <Reveal delay={100} className="rounded-2xl panel-edge p-6 sm:p-8 lg:col-span-5">
+          <h3 className="text-xl font-semibold text-text">Leadership</h3>
+          <ul className="mt-5 space-y-4">
             {ROLES.map((r) => (
-              <li key={r.org} className="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
-                <span className="font-semibold text-ink">{r.role}</span>
-                <span className="text-ink/80">{r.org}</span>
+              <li key={r.org} className="flex gap-3.5">
+                <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-signal" />
+                <span className="leading-snug">
+                  <span className="block font-medium text-text">{r.role}</span>
+                  <span className="block text-[15px] text-dim">{r.org}</span>
+                </span>
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );
