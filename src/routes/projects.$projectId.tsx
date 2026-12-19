@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { PROJECTS, type Project } from "@/lib/projectData";
+import { ProgressBar } from "@/components/portfolio/ProgressBar";
 import { Reveal } from "@/components/portfolio/Reveal";
 
 export const Route = createFileRoute("/projects/$projectId")({
@@ -94,6 +95,11 @@ function ProjectPage() {
                 /
               </span>
               <span>{project.context}</span>
+              {project.progress && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-scan/30 bg-scan/10 px-2.5 py-0.5 text-[13px] text-scan">
+                  <span className="pulse-dot relative size-1.5 rounded-full bg-scan" /> In progress
+                </span>
+              )}
             </p>
             <h1 className="mt-4 max-w-4xl text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.02]">
               {project.title}
@@ -128,7 +134,25 @@ function ProjectPage() {
                 />
               )}
             </div>
+          ) : project.loopUrl ? (
+            <div className="overflow-hidden rounded-2xl bg-black panel-edge p-1.5">
+              <video
+                src={project.loopUrl}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label={project.videoCaption ?? `${project.title} simulation clip`}
+                className="mx-auto max-h-[min(70vh,560px)] w-auto max-w-full rounded-xl bg-black"
+              />
+            </div>
           ) : null}
+          {(project.videoUrl || project.loopUrl) && project.videoCaption && (
+            <p className="mt-3 max-w-[52rem] text-[14px] leading-relaxed text-dim">
+              {project.videoCaption}
+            </p>
+          )}
+          {project.progress && <ProgressPanel project={project} />}
           <Gallery project={project} />
         </section>
 
@@ -384,7 +408,9 @@ function Gallery({ project }: { project: Project }) {
                 src={src}
                 alt=""
                 loading="lazy"
-                className="aspect-square size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className={`aspect-square size-full transition-transform duration-500 group-hover:scale-105 ${
+                  project.imageFit === "contain" ? "bg-white object-contain p-2" : "object-cover"
+                }`}
               />
               <span className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-lg bg-black/60 opacity-0 backdrop-blur transition group-hover:opacity-100">
                 <Expand className="size-4" />
@@ -407,7 +433,9 @@ function Gallery({ project }: { project: Project }) {
             src={images[open]}
             alt={`${project.title}, image ${open + 1} of ${images.length}`}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[85vh] max-w-full rounded-lg object-contain animate-in zoom-in-95 duration-200"
+            className={`max-h-[85vh] max-w-full rounded-lg object-contain animate-in zoom-in-95 duration-200 ${
+              project.imageFit === "contain" ? "bg-white p-3" : ""
+            }`}
           />
           <button
             type="button"
@@ -449,5 +477,86 @@ function Gallery({ project }: { project: Project }) {
         </div>
       )}
     </>
+  );
+}
+
+function ProgressPanel({ project }: { project: Project }) {
+  const progress = project.progress!;
+  return (
+    <section
+      aria-labelledby="progress-heading"
+      className="mt-10 overflow-hidden rounded-2xl panel-edge"
+    >
+      <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <p className="text-[13px] text-scan">Updated {progress.updated}</p>
+          <h2 id="progress-heading" className="mt-1 text-2xl font-semibold">
+            Where it stands
+          </h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-text/85">{progress.now}</p>
+          <div className="mt-6">
+            <ProgressBar milestones={progress.milestones} />
+          </div>
+        </div>
+        <ol className="relative lg:col-span-8">
+          {progress.milestones.map((m, i) => (
+            <li key={m.label} className="relative flex gap-4 pb-5 last:pb-0">
+              {i < progress.milestones.length - 1 && (
+                <span
+                  aria-hidden
+                  className={`absolute left-[9px] top-6 h-[calc(100%-12px)] w-px ${
+                    m.status === "done" ? "bg-signal/50" : "bg-line"
+                  }`}
+                />
+              )}
+              <span
+                aria-hidden
+                className={`relative mt-1 flex size-[19px] shrink-0 items-center justify-center rounded-full border-2 ${
+                  m.status === "done"
+                    ? "border-signal bg-signal"
+                    : m.status === "active"
+                      ? "border-scan bg-void"
+                      : "border-line bg-void"
+                }`}
+              >
+                {m.status === "done" && (
+                  <svg viewBox="0 0 12 12" className="size-2.5 text-[#14100a]">
+                    <path
+                      d="M2.5 6.2 5 8.5l4.5-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                )}
+                {m.status === "active" && (
+                  <span className="size-2 animate-pulse rounded-full bg-scan" />
+                )}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <p
+                    className={`font-medium leading-snug ${
+                      m.status === "next" ? "text-dim" : "text-text"
+                    }`}
+                  >
+                    {m.label}
+                    <span className="sr-only">
+                      {m.status === "done"
+                        ? " (done)"
+                        : m.status === "active"
+                          ? " (in progress)"
+                          : " (planned)"}
+                    </span>
+                  </p>
+                  {m.when && <p className="font-mono text-[12.5px] text-dim">{m.when}</p>}
+                </div>
+                {m.detail && <p className="mt-1 text-[14px] leading-snug text-dim">{m.detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }

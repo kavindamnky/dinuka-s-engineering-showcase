@@ -2,11 +2,14 @@ import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, FileText, Images, Play } from "lucide-react";
 import { PROJECTS, type Project } from "@/lib/projectData";
+import { ProgressBar } from "./ProgressBar";
 import { Section } from "./Section";
 import { Reveal } from "./Reveal";
 
 export function Projects() {
-  const [featured, ...rest] = PROJECTS;
+  const done = PROJECTS.filter((p) => !p.progress);
+  const ongoing = PROJECTS.filter((p) => p.progress);
+  const [featured, ...rest] = done;
 
   return (
     <Section
@@ -19,13 +22,39 @@ export function Projects() {
         <FeaturedCard project={featured} />
       </Reveal>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         {rest.map((p, i) => (
           <Reveal key={p.id} delay={i * 90}>
             <ProjectCard project={p} />
           </Reveal>
         ))}
       </div>
+
+      {ongoing.length > 0 && (
+        <div className="mt-20">
+          <Reveal className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="inline-flex items-center gap-2 text-[14px] text-scan">
+                <span className="pulse-dot relative size-2 rounded-full bg-scan" />
+                In progress
+              </p>
+              <h3 className="mt-2 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight text-text">
+                What I'm building now
+              </h3>
+            </div>
+            <p className="max-w-md text-[16px] text-dim">
+              Live projects, with what's done, what I'm on and what comes next.
+            </p>
+          </Reveal>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {ongoing.map((p, i) => (
+              <Reveal key={p.id} delay={i * 90}>
+                <OngoingCard project={p} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      )}
     </Section>
   );
 }
@@ -152,7 +181,7 @@ function ProjectCard({ project: p }: { project: Project }) {
           src={p.cover ?? p.images[0]}
           alt=""
           loading="lazy"
-          className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+          className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-panel via-transparent to-transparent" />
         <div className="absolute left-3 top-3">
@@ -170,6 +199,56 @@ function ProjectCard({ project: p }: { project: Project }) {
           <span className="text-dim transition-colors group-hover:text-text">
             {p.client ? `For ${p.client.replace(/ \(Pvt\) Ltd/, "")}` : p.timeline}
           </span>
+          <ArrowUpRight className="size-5 text-signal transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+function OngoingCard({ project: p }: { project: Project }) {
+  const progress = p.progress!;
+  const active = progress.milestones.find((m) => m.status === "active");
+  return (
+    <Link
+      to="/projects/$projectId"
+      params={{ projectId: p.id }}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl panel-edge"
+    >
+      <div className="relative overflow-hidden bg-white">
+        <img
+          src={p.cover ?? p.images[0]}
+          alt=""
+          loading="lazy"
+          className="aspect-[16/9] w-full object-contain p-3 transition-transform duration-700 group-hover:scale-[1.04]"
+        />
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-void/85 px-2.5 py-1 text-[12px] text-scan backdrop-blur">
+          <span className="size-1.5 rounded-full bg-scan" /> In progress
+        </span>
+        <span className="absolute right-3 top-3 rounded-full bg-void/85 px-2.5 py-1 text-[12px] text-text/80 backdrop-blur">
+          Updated {progress.updated}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-mono text-[13px] text-signal">{p.no}</span>
+          <span className="truncate text-[13px] text-dim">{p.context}</span>
+        </div>
+        <h4 className="mt-3 text-xl font-semibold leading-tight text-text sm:text-2xl">
+          {p.title}
+        </h4>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-dim">{p.shortDesc}</p>
+        <div className="mt-6">
+          <ProgressBar milestones={progress.milestones} />
+        </div>
+        {active && (
+          <p className="mt-4 rounded-xl border border-scan/25 bg-scan/[0.06] px-4 py-3 text-[14px] leading-snug text-text/90">
+            <span className="text-scan">Now: </span>
+            {active.label}
+          </p>
+        )}
+        <div className="mt-auto flex items-center justify-between pt-6 text-[15px] font-medium">
+          <span className="text-dim transition-colors group-hover:text-text">See progress</span>
           <ArrowUpRight className="size-5 text-signal transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </div>
       </div>

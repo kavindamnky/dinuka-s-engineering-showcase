@@ -5,7 +5,7 @@ import { ALL_SKILLS } from "@/lib/skills";
 import { SkillLogo } from "./SkillLogo";
 
 const STATS = [
-  { value: "4", label: "robots and systems built" },
+  { value: "5", label: "projects, 2 of them in progress" },
   { value: "2", label: "engineering internships" },
   { value: "1", label: "system running in a factory" },
   { value: "3+", label: "years of freelance 3D work" },
